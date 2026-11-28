@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1686" height="1311" viewBox="0 0 1686 1311" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="fondo">
+<path id="Vector" d="M1627 20H187V1044H1627V20Z" fill="url(#paint0_radial_0_21)"/>
+<g id="Vector_2" opacity="0.55" filter="url(#filter0_f_0_21)">
+<path d="M338 328C492.64 328 618 267.558 618 193C618 118.442 492.64 58 338 58C183.36 58 58 118.442 58 193C58 267.558 183.36 328 338 328Z" fill="#E8D7FB"/>
+</g>
+<g id="Vector_3" opacity="0.55" filter="url(#filter1_f_0_21)">
+<path d="M1328 1253C1493.69 1253 1628 1194.8 1628 1123C1628 1051.2 1493.69 993 1328 993C1162.31 993 1028 1051.2 1028 1123C1028 1194.8 1162.31 1253 1328 1253Z" fill="#D8EAF4"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_21" x="0" y="0" width="676" height="386" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="29" result="effect1_foregroundBlur_0_21"/>
+</filter>
+<filter id="filter1_f_0_21" x="970" y="935" width="716" height="376" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="29" result="effect1_foregroundBlur_0_21"/>
+</filter>
+<radialGradient id="paint0_radial_0_21" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(907 532) scale(720 512)">
+<stop stop-color="#FFF9F5"/>
+<stop offset="1" stop-color="#FFF4F2"/>
+</radialGradient>
+</defs>
+</svg>

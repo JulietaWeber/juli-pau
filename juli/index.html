@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juli · Portfolio</title>
+<meta name="description" content="Portfolio de Juli — desarrollo web con código limpio, funcional y con propósito.">
+<meta name="theme-color" content="#fbf3f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23281b2c'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23e96094'%3EJ/%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="../shared/engine.css">
+<style>
+
+:root{--page-bg:#faf2f4;--page-bg-dark:#0c060b;--stage-bg:#faf2f4;--accent:#e96094;--spark:#e96094;--hl-bg:rgba(40,27,44,.86);--hl-fg:#fff;--curtain:#281b2c;--curtain-2:#e96094;--hint:#281b2c;--pill:#f2b6cd}
+body{font-family:Inter,system-ui,sans-serif;color:#281b2c}
+.j-neuro{--pill:#f3c6d8}
+.j-kronos{--pill:#c6d6cf}
+.j-speak{--pill:#b8d6e3}
+
+/* ---------- navegación ---------- */
+.nav-i{z-index:1;transition:translate .35s cubic-bezier(.3,1.6,.5,1)}
+.nav-i::before{content:"";position:absolute;inset:-10px -27px;border-radius:999px;background:var(--pill);opacity:0;scale:.6 .4;transition:opacity .35s ease,scale .5s cubic-bezier(.3,1.6,.5,1);z-index:-1}
+.nav-i:not(.on):hover::before{opacity:.55;scale:1}
+.nav-i:not(.on):hover{translate:0 -1px}
+.nav-i:active{translate:0 1px}
+
+/* ---------- toggle luna ---------- */
+.jtoggle .knob,.jtoggle .moon{transition:translate .6s cubic-bezier(.5,1.6,.4,1),rotate .7s cubic-bezier(.5,1.6,.4,1)}
+.jtoggle:hover .knob{translate:4px 0}
+.jtoggle:hover .moon{rotate:-25deg}
+html.dark .jtoggle .knob{translate:36px 0}
+html.dark .jtoggle .moon{translate:-38px 0;rotate:-360deg}
+html.dark .jtoggle:hover .knob{translate:32px 0}
+
+/* ---------- comunes ---------- */
+.dot img{animation:pulse 2.2s ease-in-out infinite;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.jtitle{transition:letter-spacing .6s cubic-bezier(.2,.9,.25,1)}
+.jtitle .ch:hover{color:var(--accent)}
+.jbig{transition:letter-spacing .7s cubic-bezier(.2,.9,.25,1),color .4s}
+.jbig:hover{letter-spacing:.04em;color:#c04c80}
+
+
+/* ---------- 01 · Inicio ---------- */
+.j-home .humano .ch:hover{color:#e96094}
+.j-home .side-h,.j-home .side-c{transition:opacity .45s ease,translate .6s cubic-bezier(.3,1.6,.5,1),color .35s ease}
+.j-home.is-c .side-h,.j-home.is-h .side-c{opacity:.28}
+.j-home.is-h .humano{color:#e96094}
+.j-home.is-c .br-l{translate:-16px 0}
+.j-home.is-c .br-r{translate:16px 0}
+.j-home .coder,.j-home .br{transition:translate .6s cubic-bezier(.3,1.6,.5,1),color .35s,opacity .45s}
+.j-home .coder:hover{color:#e96094}
+.j-home .coder:hover~.br-l{translate:-12px 0}
+.j-home .code.typing::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-2px;background:#dc5c91;animation:blink .7s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.j-home .btn3d .face{transition:translate .28s cubic-bezier(.3,1.6,.5,1)}
+.j-home .btn3d:hover .face{translate:0 3px}
+.j-home .btn3d:active .face{translate:0 9px;transition-duration:.08s}
+.j-home .btn3d .ar{display:inline-block;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
+.j-home .btn3d:hover .ar{rotate:45deg;translate:2px 3px}
+.j-home .scan{position:absolute;z-index:4;overflow:hidden;border-radius:316px 316px 0 0}
+.j-home .scan i{position:absolute;top:0;bottom:0;left:calc(var(--x,.5) * 100%);width:2px;margin-left:-1px;background:linear-gradient(transparent,#e96094 18%,#e96094 82%,transparent);box-shadow:0 0 22px 5px rgba(233,96,148,.5);opacity:0;transition:opacity .3s ease}
+.j-home .scan b{position:absolute;top:calc(var(--y,.5) * 100%);padding:9px 14px;border-radius:999px;font:600 15px/1 Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .3s ease;box-shadow:0 8px 20px rgba(40,27,44,.18)}
+.j-home .scan .tag-h{right:calc((1 - var(--x,.5)) * 100% + 16px);background:#fff;color:#281b2c}
+.j-home .scan .tag-c{left:calc(var(--x,.5) * 100% + 16px);background:#281b2c;color:#f7a9c8;font-family:ui-monospace,'SF Mono',Menlo,monospace}
+.j-home .scan.on i,.j-home .scan.on b{opacity:1}
+
+/* ---------- 02 · Sobre mí ---------- */
+.j-sobre .hl{transition:color .3s ease}
+.j-sobre .hl:hover{color:#e96094}
+.j-sobre .thumb{border-radius:20px;transition:translate .55s cubic-bezier(.3,1.6,.5,1),rotate .55s cubic-bezier(.3,1.6,.5,1),filter .45s ease,opacity .45s}
+.j-sobre .thumb:hover{translate:0 -14px;rotate:var(--r);filter:drop-shadow(0 20px 26px rgba(40,27,44,.2));z-index:3}
+.j-sobre .stage:has(.thumb:hover) .thumb:not(:hover){opacity:.6}
+.j-sobre .brush img{transition:filter .6s}
+.j-sobre .stage:has(.portrait2:hover) .brush img{filter:saturate(1.6) hue-rotate(-8deg)}
+
+/* ---------- 03 · Proyectos ---------- */
+.j-proy .card{border-radius:24px;transition:translate .55s cubic-bezier(.2,.9,.25,1),filter .45s ease,opacity .45s}
+.j-proy .card:hover{translate:0 -12px;filter:drop-shadow(0 24px 30px rgba(48,34,56,.15));z-index:3}
+.j-proy .stage:has(.card:hover) .card:not(:hover){opacity:.68}
+.j-proy .card .cimg{overflow:hidden;border-radius:16px}
+.j-proy .card .cimg img{transition:scale 1s cubic-bezier(.2,.9,.25,1)}
+.j-proy .card:hover .cimg img{scale:1.08}
+.j-proy .card .carr{transition:rotate .5s cubic-bezier(.3,1.6,.5,1),translate .5s cubic-bezier(.3,1.6,.5,1),color .3s}
+.j-proy .card:hover .carr{rotate:45deg;translate:-4px 2px;color:#e96094}
+.j-proy .card .ctitle{transition:color .35s ease}
+.j-proy .card-neuro:hover .ctitle{color:#c04c80}
+.j-proy .card-kronos:hover .ctitle{color:#5e8a7c}
+.j-proy .card-speak:hover .ctitle{color:#386779}
+.j-proy .card .ctag{transition:scale .45s cubic-bezier(.3,1.6,.5,1)}
+.j-proy .card:hover .ctag{scale:1.05}
+.j-proy .hero3 img{transition:scale 1.2s cubic-bezier(.2,.9,.25,1)}
+.j-proy .hero3:hover img{scale:1.03}
+
+/* ---------- 04–06 · Detalle ---------- */
+.j-proj .back{transition:color .3s ease}
+.j-proj .back .ar{display:inline-block;transition:translate .45s cubic-bezier(.3,1.6,.5,1)}
+.j-proj .back:hover .ar{translate:-7px 0}
+.j-proj .back:hover{color:var(--accent)!important}
+.j-neuro{--accent:#c04c80}
+.j-kronos{--accent:#5e8a7c}
+.j-speak{--accent:#386779}
+.j-proj .hero{border-radius:22px;transition:transform .6s cubic-bezier(.2,.9,.25,1),filter .45s ease}
+.j-proj .hero:hover{filter:drop-shadow(0 26px 34px rgba(53,38,51,.2));z-index:3}
+.j-proj .gal{overflow:hidden;border-radius:16px;transition:translate .5s cubic-bezier(.3,1.6,.5,1),filter .45s ease,opacity .45s}
+.j-proj .gal img{transition:scale .9s cubic-bezier(.2,.9,.25,1)}
+.j-proj .gal:hover{translate:0 -10px;filter:drop-shadow(0 20px 26px rgba(53,38,51,.18));z-index:3}
+.j-proj .gal:hover img{scale:1.06}
+.j-proj .stage:has(.gal:hover) .gal:not(:hover){opacity:.65}
+.j-proj .gh{border-radius:999px;transition:translate .5s cubic-bezier(.2,.9,.25,1),filter .35s ease}
+.j-proj .gh:hover{filter:brightness(1.08) drop-shadow(0 12px 18px rgba(0,0,0,.16))}
+.j-proj .gh .ar{display:inline-block;transition:rotate .45s cubic-bezier(.3,1.6,.5,1)}
+.j-proj .gh:hover .ar{rotate:45deg}
+.j-proj .gh:active{scale:.97}
+.j-speak .phone img{animation:float 6s ease-in-out infinite alternate;--fa:9px}
+.j-speak .more{border-radius:26px;transition:translate .5s cubic-bezier(.3,1.6,.5,1),filter .45s ease}
+.j-speak .more:hover{translate:0 -10px;filter:drop-shadow(0 20px 26px rgba(48,40,49,.16));z-index:3}
+
+/* ---------- 07 · Contacto ---------- */
+.j-contacto .clink{isolation:isolate;border-radius:40px;transition:translate .45s cubic-bezier(.3,1.6,.5,1)}
+.j-contacto .clink::before{content:"";position:absolute;inset:3px;border-radius:40px;background:#32132f;z-index:-1;clip-path:inset(0 100% 0 0 round 40px);transition:clip-path .6s cubic-bezier(.65,0,.35,1)}
+.j-contacto .clink:hover::before{clip-path:inset(0 0 0 0 round 40px)}
+.j-contacto .clink:hover{translate:8px 0}
+.j-contacto .clink .cl-t{transition:color .35s ease .05s}
+.j-contacto .clink:hover .cl-t{color:#fff!important}
+.j-contacto .clink .cl-ar{transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.j-contacto .clink .cl-ar svg *{transition:stroke .3s ease,fill .3s ease}
+.j-contacto .clink:hover .cl-ar{rotate:45deg}
+.j-contacto .clink:hover .cl-ar svg [stroke]{stroke:#fff}
+.j-contacto .clink .cl-ib,.j-contacto .clink .cl-ic{transition:scale .5s cubic-bezier(.3,1.6,.5,1),rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.j-contacto .clink:hover .cl-ib,.j-contacto .clink:hover .cl-ic{scale:1.1}
+.j-contacto .clink:hover .cl-ic{rotate:-8deg}
+.j-contacto .portrait3 img{animation:float 8s ease-in-out infinite alternate;--fa:7px}
+
+</style>
+</head>
+<body data-key="juli" data-transition="curtain" data-sparkle="&lt;/&gt;{};*">
+<main class="app">
+
+<!-- ============ Juli · Portfolio (Figma 293:592) ============ -->
+<section class="screen j-home" data-route="/" data-title="Juli · Portfolio" >
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/home/vector-293-593.svg" alt=""></div>
+    <div class="a npill" data-in style="left:442px;top:31px;width:116px;height:48px;--in:in-fade;--d:250"><img src="assets/home/vector-293-596.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/" style="left:469px;top:39px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-down;--d:80">Inicio</a>
+    <a class="t nav-i" data-in href="#/proyectos" style="left:617px;top:39px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-down;--d:130">Proyectos</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:790px;top:39px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:965px;top:39px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-down;--d:230">Contacto</a>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1295px;top:26px;width:80px;height:47px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:80px;height:44px"><img src="assets/home/vector-293-601.svg" alt=""></span>
+      <span class="a knob" style="left:5px;top:8px;width:34px;height:34px"><img src="assets/home/vector-293-602.svg" alt=""></span>
+      <span class="t moon" style="left:45px;top:0px;width:19px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff;white-space:pre-wrap">☾</span>
+    </button>
+    <div class="a" data-in style="left:68px;top:99.5px;width:1306px;height:1px;--in:in-wipe;--d:300"><img src="assets/home/vector-293-604.svg" alt=""></div>
+    <div class="a par arch" data-in style="left:438px;top:175px;width:525px;height:849px;--in:in-rise;--d:200;--dur:1.4s;--depth:6"><img src="assets/home/vector-293-605.svg" alt=""></div>
+    <div class="a portrait" data-in style="left:436px;top:194px;width:632px;height:830px;--in:in-rise;--d:320;--dur:1.4s"><img class="photo" src="assets/home/retrato-293-606.webp" alt="Retrato de Juli: mitad foto, mitad código" width="632" height="830" loading="lazy" decoding="async"></div>
+    <p class="t hola side-h" data-in style="left:73px;top:297px;font:700 19px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:450">HOLA, SOY JULI</p>
+    <div class="a side-h" data-in style="left:228px;top:313px;width:48px;height:4px;--in:in-wipe;--d:750"><img src="assets/home/vector-293-609.svg" alt=""></div>
+    <p class="t humano side-h" data-split-in data-split-hover style="left:73px;top:320px;font:700 79px/normal 'Inter',sans-serif;color:#281b2c;--d:350">Humano</p>
+    <div class="a side-h dash" data-in style="left:80px;top:412px;width:40px;height:8px;--in:in-wipe;--d:900"><img src="assets/home/vector-293-611.svg" alt=""></div>
+    <p class="t side-h" data-in style="left:73px;top:435px;font:400 24px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:650">La persona detrás del</p>
+    <p class="t side-h" data-in style="left:73px;top:470px;font:400 24px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:710">trabajo: mis intereses,</p>
+    <p class="t side-h" data-in style="left:73px;top:505px;font:400 24px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:770">valores y forma de ver</p>
+    <p class="t side-h" data-in style="left:73px;top:540px;font:400 24px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:830">el mundo.</p>
+    <a class="a btn3d" data-in href="#/proyectos" data-magnetic="0.2" style="left:65px;top:736px;width:293px;height:79px;--in:in-up;--d:1050">
+      <span class="a" style="left:0px;top:9px;width:293px;height:70px"><img src="assets/home/vector-293-616.svg" alt=""></span>
+      <span class="a face" style="left:0px;top:0px;width:293px;height:70px"><img src="assets/home/vector-293-617.svg" alt=""></span>
+      <span class="t face" style="left:35px;top:20px;font:400 26px/normal 'Inter',sans-serif;color:#ffffff">Ver proyectos <span class="ar">↗</span></span>
+    </a>
+    <p class="t coder side-c" data-in style="left:1092px;top:320px;font:700 76px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:500">coder</p>
+    <p class="t br br-l side-c" data-in style="left:1026px;top:322px;font:700 73px/normal 'Inter',sans-serif;color:#e96094;--in:in-left;--d:650">&lt;</p>
+    <p class="t br br-r side-c" data-in style="left:1325px;top:322px;font:700 73px/normal 'Inter',sans-serif;color:#e96094;--in:in-right;--d:650">&gt;</p>
+    <p class="t side-c" data-in style="left:1033px;top:412px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:700">Desarrollo soluciones</p>
+    <p class="t side-c" data-in style="left:1033px;top:447px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:760">web con código limpio,</p>
+    <p class="t side-c" data-in style="left:1033px;top:482px;font:400 23px/normal 'Inter',sans-serif;color:#281b2c;--in:in-up;--d:820">funcional y con propósito.</p>
+    <p class="t code" data-type="1500" style="left:1209px;top:542px;font:400 18px/normal 'Inter',sans-serif;color:#dc5c91">const Juli = () =&gt; {</p>
+    <p class="t code" data-type="2300" style="left:1229px;top:572px;font:400 18px/normal 'Inter',sans-serif;color:#dc5c91">return &lt;coder /&gt;;</p>
+    <p class="t code" data-type="3000" style="left:1209px;top:602px;font:400 18px/normal 'Inter',sans-serif;color:#dc5c91">}</p>
+    <div class="a" data-in style="left:1188.5px;top:534px;width:3px;height:96px;--in:in-wipe-up;--d:1300"><img src="assets/home/vector-293-628.svg" alt=""></div>
+    <div class="scan" aria-hidden="true" style="left:436px;top:194px;width:632px;height:830px"><i></i><b class="tag-h">humano</b><b class="tag-c">&lt;coder/&gt;</b></div>
+  </div>
+</section>
+
+
+<!-- ============ Sobre mí · Juli (Figma 294:629) ============ -->
+<section class="screen j-sobre" data-route="/sobre-mi" data-title="Sobre mí · Juli" >
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/sobre/vector-294-630.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:477px;top:41px;font:400 22px/normal 'Inter',sans-serif;color:#29182d;--in:in-down;--d:80">Inicio</a>
+    <a class="t nav-i" data-in href="#/proyectos" style="left:605px;top:41px;font:400 22px/normal 'Inter',sans-serif;color:#29182d;--in:in-down;--d:130">Proyectos</a>
+    <div class="a npill" data-in style="left:746px;top:28px;width:147px;height:47px;--in:in-fade;--d:250"><img src="assets/sobre/vector-294-635.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/sobre-mi" style="left:770px;top:38px;font:400 22px/normal 'Inter',sans-serif;color:#29182d;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:939px;top:41px;font:400 22px/normal 'Inter',sans-serif;color:#29182d;--in:in-down;--d:230">Contacto</a>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1282px;top:27px;width:77px;height:48px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:77px;height:43px"><img src="assets/sobre/vector-294-638.svg" alt=""></span>
+      <span class="a knob" style="left:6px;top:7px;width:34px;height:34px"><img src="assets/sobre/vector-294-639.svg" alt=""></span>
+      <span class="t moon" style="left:45px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <div class="a" data-in style="left:69px;top:98.4px;width:1294px;height:2px;--in:in-wipe;--d:300"><img src="assets/sobre/vector-294-641.svg" alt=""></div>
+    <div class="a par brush" data-in style="left:706px;top:144px;width:617px;height:514px;--in:in-scale;--d:250;--dur:1.4s;--depth:8"><img src="assets/sobre/vector-294-642.svg" alt=""></div>
+    <div class="a par" data-in style="left:709.6px;top:374.88px;width:663px;height:99px;--in:in-wipe;--d:700;--dur:1.6s;--depth:5"><img src="assets/sobre/vector-294-643.svg" alt=""></div>
+    <p class="t jtitle" data-in style="left:86px;top:237px;font:700 83px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:300">Sobre mí</p>
+    <div class="a dot" data-in style="left:467px;top:302px;width:18px;height:18px;--in:in-pop;--d:800"><img src="assets/sobre/vector-294-651.svg" alt=""></div>
+    <p class="t lead" data-in style="left:88px;top:358px;font:400 26px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:450">Soy Juli, desarrolladora web con una mirada</p>
+    <p class="t lead" data-in style="left:88px;top:397px;font:400 26px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:520">creativa y sensibilidad por la experiencia de uso.</p>
+    <p class="t" data-in style="left:88px;top:464px;font:400 23px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:600">Disfruto combinar la lógica del <span class="hl">código</span> con el <span class="hl">diseño</span></p>
+    <p class="t" data-in style="left:88px;top:498px;font:400 23px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:660">de experiencias simples, accesibles y con propósito.</p>
+    <p class="t" data-in style="left:88px;top:532px;font:400 23px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:720">Cuando no estoy programando, me vas a encontrar</p>
+    <p class="t" data-in style="left:88px;top:566px;font:400 23px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:780">leyendo, viendo películas, de feria en feria o</p>
+    <p class="t" data-in style="left:88px;top:600px;font:400 23px/normal 'Inter',sans-serif;color:#2b1830;--in:in-up;--d:840">planeando mi próximo viaje.</p>
+    <div class="a uls" data-in style="left:425px;top:489.5px;width:227px;height:5px;--in:in-wipe;--d:1200"><img src="assets/sobre/vector-294-659.svg" alt=""></div>
+    <div class="a" data-in style="left:70px;top:777.35px;width:1292px;height:2px;--in:in-wipe;--d:800"><img src="assets/sobre/vector-294-660.svg" alt=""></div>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/leer-zoom-294-662.webp" aria-label="Leer" style="left:64px;top:810px;width:212px;height:166px;--in:in-up;--d:950;--r:-2deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-661.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/leer-294-662.webp" alt="Leer" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/viajar-zoom-294-668.webp" aria-label="Viajar" style="left:282px;top:810px;width:212px;height:166px;--in:in-up;--d:1030;--r:1.5deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-667.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/viajar-294-668.webp" alt="Viajar" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/programar-zoom-294-674.webp" aria-label="Programar" style="left:500px;top:810px;width:212px;height:166px;--in:in-up;--d:1110;--r:-1deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-673.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/programar-294-674.webp" alt="Programar" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/peliculas-zoom-294-680.webp" aria-label="Ver películas" style="left:718px;top:810px;width:212px;height:166px;--in:in-up;--d:1190;--r:2deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-679.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/peliculas-294-680.webp" alt="Ver películas" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/ferias-zoom-294-686.webp" aria-label="Ir de feria en feria" style="left:936px;top:810px;width:212px;height:166px;--in:in-up;--d:1270;--r:-1.5deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-685.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/ferias-294-686.webp" alt="Ir de feria en feria" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a thumb" data-in type="button" data-zoom="assets/sobre/paisaje-zoom-294-692.webp" aria-label="Planear el próximo viaje" style="left:1154px;top:810px;width:212px;height:166px;--in:in-up;--d:1350;--r:1deg">
+      <span class="a tframe" style="left:0px;top:0px;width:212px;height:166px"><img src="assets/sobre/vector-294-691.svg" alt=""></span>
+      <span class="a" style="left:6px;top:6px;width:200px;height:154px"><img class="photo" src="assets/sobre/paisaje-294-692.webp" alt="Planear el próximo viaje" width="200" height="154" loading="lazy" decoding="async"></span>
+    </button>
+    <div class="a portrait2" data-in style="left:729px;top:103px;width:586px;height:666px;--in:in-right;--d:350;--dur:1.3s"><img class="photo" src="assets/sobre/retrato-294-644.webp" alt="Retrato de Juli: mitad foto, mitad código" width="586" height="666" loading="lazy" decoding="async"></div>
+    
+  </div>
+</section>
+
+
+<!-- ============ Proyectos · Juli (Figma 295:697) ============ -->
+<section class="screen j-proy" data-route="/proyectos" data-title="Proyectos · Juli" >
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/proyectos/vector-295-698.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:467px;top:34px;font:400 20px/normal 'Inter',sans-serif;color:#302238;--in:in-down;--d:80">Inicio</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:785px;top:34px;font:400 20px/normal 'Inter',sans-serif;color:#302238;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:980px;top:34px;font:400 20px/normal 'Inter',sans-serif;color:#302238;--in:in-down;--d:230">Contacto</a>
+    <div class="a npill" data-in style="left:573px;top:22px;width:149px;height:45px;--in:in-fade;--d:250"><img src="assets/proyectos/vector-295-704.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/proyectos" style="left:597px;top:33px;font:400 20px/normal 'Inter',sans-serif;color:#302238;--in:in-down;--d:130">Proyectos</a>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1287px;top:24px;width:82px;height:48px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:82px;height:43px"><img src="assets/proyectos/vector-295-706.svg" alt=""></span>
+      <span class="a knob" style="left:7px;top:7px;width:34px;height:34px"><img src="assets/proyectos/vector-295-707.svg" alt=""></span>
+      <span class="t moon" style="left:48px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <div class="a" data-in style="left:64px;top:87.5px;width:1310px;height:1px;--in:in-wipe;--d:300"><img src="assets/proyectos/vector-295-709.svg" alt=""></div>
+    <div class="a par hero3" data-in style="left:650px;top:105px;width:740px;height:390px;--in:in-right;--d:250;--dur:1.3s;--depth:-8"><img class="photo" src="assets/proyectos/escritorio-295-713.webp" alt="Laptop con código, libros y una taza J/" width="740" height="390" loading="lazy" decoding="async"></div>
+    <p class="t jtitle" data-in style="left:78px;top:159px;font:700 92px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:300">Proyectos</p>
+    <div class="a dot" data-in style="left:544px;top:230px;width:18px;height:18px;--in:in-pop;--d:800"><img src="assets/proyectos/vector-295-715.svg" alt=""></div>
+    <p class="t lead" data-in style="left:80px;top:283px;font:400 24px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:420">Algunos de los proyectos en los que</p>
+    <p class="t lead" data-in style="left:80px;top:317px;font:400 24px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:480">trabajé, desde la idea hasta su desarrollo.</p>
+    <p class="t" data-in style="left:80px;top:379px;font:400 21px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:560">Diseño y desarrollo de soluciones digitales que</p>
+    <p class="t" data-in style="left:80px;top:412px;font:400 21px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:620">combinan tecnología, accesibilidad y una</p>
+    <p class="t" data-in style="left:80px;top:445px;font:400 21px/normal 'Inter',sans-serif;color:#302238;--in:in-up;--d:680">experiencia de uso clara y significativa.</p>
+    <div class="a" data-in style="left:64px;top:528.5px;width:1310px;height:1px;--in:in-wipe;--d:600"><img src="assets/proyectos/vector-295-721.svg" alt=""></div>
+    <a class="a card card-neuro" data-in href="#/proyectos/neurolearning" style="left:64px;top:558px;width:426px;height:430px;--in:in-up;--d:700">
+      <span class="a cbg" style="left:0px;top:0px;width:426px;height:430px"><img src="assets/proyectos/vector-295-722.svg" alt=""></span>
+      <span class="a cimg" style="left:10px;top:10px;width:402px;height:240px"><img class="photo" src="assets/proyectos/card-neuro-295-726.webp" alt="" width="402" height="240" loading="lazy" decoding="async"></span>
+      <span class="t ctitle" style="left:24px;top:259px;font:700 30px/normal 'Inter',sans-serif;color:#302238">Neurolearning</span>
+      <span class="t cdsc" style="left:24px;top:304px;font:400 18px/normal 'Inter',sans-serif;color:#302238">Plataforma educativa para niños y niñas</span>
+      <span class="t cdsc" style="left:24px;top:329px;font:400 18px/normal 'Inter',sans-serif;color:#302238">neurodivergentes de 5 a 9 años.</span>
+      <span class="a ctag" style="left:24px;top:384px;width:173px;height:34px"><img src="assets/proyectos/vector-295-730.svg" alt=""></span>
+      <span class="t ctagt" style="left:37px;top:391px;font:400 16px/normal 'Inter',sans-serif;color:#302238">Educación inclusiva</span>
+      <span class="t carr" style="left:374px;top:374px;font:400 36px/normal 'Inter',sans-serif;color:#302238">↗</span>
+    </a>
+    <a class="a card card-kronos" data-in href="#/proyectos/kronos" style="left:514px;top:558px;width:426px;height:430px;--in:in-up;--d:820">
+      <span class="a cbg" style="left:0px;top:0px;width:426px;height:430px"><img src="assets/proyectos/vector-295-733.svg" alt=""></span>
+      <span class="a cimg" style="left:10px;top:10px;width:402px;height:240px"><img class="photo" src="assets/proyectos/card-kronos-295-737.webp" alt="" width="402" height="240" loading="lazy" decoding="async"></span>
+      <span class="t ctitle" style="left:24px;top:259px;font:700 30px/normal 'Inter',sans-serif;color:#302238">Kronos</span>
+      <span class="t cdsc" style="left:24px;top:304px;font:400 18px/normal 'Inter',sans-serif;color:#302238">Plataforma para organizar proyectos,</span>
+      <span class="t cdsc" style="left:24px;top:329px;font:400 18px/normal 'Inter',sans-serif;color:#302238">tareas y equipos de trabajo.</span>
+      <span class="a ctag" style="left:24px;top:384px;width:221px;height:34px"><img src="assets/proyectos/vector-295-741.svg" alt=""></span>
+      <span class="t ctagt" style="left:37px;top:391px;font:400 16px/normal 'Inter',sans-serif;color:#302238">Gestión y productividad</span>
+      <span class="t carr" style="left:374px;top:374px;font:400 36px/normal 'Inter',sans-serif;color:#302238">↗</span>
+    </a>
+    <a class="a card card-speak" data-in href="#/proyectos/speak-up" style="left:964px;top:558px;width:426px;height:430px;--in:in-up;--d:940">
+      <span class="a cbg" style="left:0px;top:0px;width:426px;height:430px"><img src="assets/proyectos/vector-295-744.svg" alt=""></span>
+      <span class="a cimg" style="left:10px;top:10px;width:402px;height:240px"><img class="photo" src="assets/proyectos/card-speak-295-748.webp" alt="" width="402" height="240" loading="lazy" decoding="async"></span>
+      <span class="t ctitle" style="left:24px;top:259px;font:700 30px/normal 'Inter',sans-serif;color:#302238">Speak UP</span>
+      <span class="t cdsc" style="left:24px;top:304px;font:400 18px/normal 'Inter',sans-serif;color:#302238">Comunicación aumentativa y alternativa</span>
+      <span class="t cdsc" style="left:24px;top:329px;font:400 18px/normal 'Inter',sans-serif;color:#302238">mediante pictogramas.</span>
+      <span class="a ctag" style="left:24px;top:384px;width:253px;height:34px"><img src="assets/proyectos/vector-295-752.svg" alt=""></span>
+      <span class="t ctagt" style="left:37px;top:391px;font:400 16px/normal 'Inter',sans-serif;color:#302238">Accesibilidad y comunicación</span>
+      <span class="t carr" style="left:374px;top:374px;font:400 36px/normal 'Inter',sans-serif;color:#302238">↗</span>
+    </a>
+    
+  </div>
+</section>
+
+
+<!-- ============ Neurolearning · Juli (Figma 296:755) ============ -->
+<section class="screen j-proj j-neuro" data-route="/proyectos/neurolearning" data-title="Neurolearning · Juli" data-back="/proyectos" data-prev="/proyectos/speak-up" data-next="/proyectos/kronos">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/neuro/vector-296-756.svg" alt=""></div>
+    <div class="a par breathe" data-in style="left:660px;top:0px;width:780px;height:772px;--in:in-scale;--d:100;--dur:1.6s;--depth:14;--bd:12s"><img src="assets/neuro/vector-296-757.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:883.9px;width:1440px;height:141px;--in:in-rise;--d:150;--dur:1.4s;--depth:8"><img src="assets/neuro/vector-296-758.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:490px;top:37px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:80">Inicio</a>
+    <div class="a npill" data-in style="left:586px;top:22px;width:160px;height:49px;--in:in-fade;--d:250"><img src="assets/neuro/vector-296-761.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/proyectos" style="left:616px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:130">Proyectos</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:781px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:969px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:230">Contacto</a>
+    <div class="a" data-in style="left:70px;top:87.5px;width:1315px;height:1px;--in:in-wipe;--d:300"><img src="assets/neuro/vector-296-767.svg" alt=""></div>
+    <a class="t back" data-in href="#/proyectos" style="left:75px;top:115px;font:400 18px/normal 'Inter',sans-serif;color:#352633;--in:in-left;--d:200"><span class="ar">←</span> Volver a proyectos</a>
+    <p class="t jtitle" data-in style="left:73px;top:184px;font:700 64px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:300">Neurolearning</p>
+    <p class="t sub" data-in style="left:76px;top:279px;font:italic 600 25px/normal 'Inter',sans-serif;color:#c04c80;--in:in-up;--d:400">Aprendizaje accesible e inclusivo.</p>
+    <p class="t" data-in style="left:76px;top:362px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:480">Una experiencia educativa pensada para niños</p>
+    <p class="t" data-in style="left:76px;top:400px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:540">neurodivergentes de entre 5 y 9 años,</p>
+    <p class="t" data-in style="left:76px;top:438px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:600">con actividades y recursos interactivos.</p>
+    <div class="a" data-in style="left:75px;top:327.5px;width:110px;height:5px;--in:in-wipe;--d:550"><img src="assets/neuro/vector-296-774.svg" alt=""></div>
+    <p class="t tgrp" data-in style="left:76px;top:498px;font:700 16px/normal 'Inter',sans-serif;color:#c04c80;--in:in-up;--d:700">TRABAJO GRUPAL</p>
+    <div class="a" data-in style="left:70px;top:694.5px;width:1315px;height:1px;--in:in-wipe;--d:650"><img src="assets/neuro/vector-296-777.svg" alt=""></div>
+    <div class="a hero" data-in data-zoom="assets/neuro/neuro-principal-zoom-296-781.webp" data-tilt="4" aria-label="El equipo de Neurolearning junto al proyecto" style="left:655px;top:166px;width:725px;height:465px;--in:in-right;--d:300;--dur:1.3s"><img class="photo" src="assets/neuro/neuro-principal-296-781.webp" alt="El equipo de Neurolearning junto al proyecto" width="725" height="465" loading="lazy" decoding="async"></div>
+    <button class="a gal" data-in type="button" data-zoom="assets/neuro/neuro-galeria-1-zoom-296-785.webp" aria-label="Pantalla de inicio de Neurolearning" style="left:75px;top:738px;width:410px;height:222px;--in:in-up;--d:850"><img class="photo" src="assets/neuro/neuro-galeria-1-296-785.webp" alt="Pantalla de inicio de Neurolearning" width="410" height="222" loading="lazy" decoding="async"></button>
+    <button class="a gal" data-in type="button" data-zoom="assets/neuro/neuro-galeria-2-zoom-296-789.webp" aria-label="Neurolearning con su control físico" style="left:520px;top:738px;width:410px;height:222px;--in:in-up;--d:950"><img class="photo" src="assets/neuro/neuro-galeria-2-296-789.webp" alt="Neurolearning con su control físico" width="410" height="222" loading="lazy" decoding="async"></button>
+    <button class="a gal" data-in type="button" data-zoom="assets/neuro/neuro-galeria-3-zoom-296-793.webp" aria-label="Presentación de Neurolearning" style="left:965px;top:738px;width:410px;height:222px;--in:in-up;--d:1050"><img class="photo" src="assets/neuro/neuro-galeria-3-296-793.webp" alt="Presentación de Neurolearning" width="410" height="222" loading="lazy" decoding="async"></button>
+    <p class="t cap" data-in style="left:1260px;top:976px;font:400 14px/normal 'Inter',sans-serif;color:#8c7587;--in:in-fade;--d:1300">Neurolearning</p>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1303px;top:22px;width:82px;height:48px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:82px;height:43px"><img src="assets/neuro/vector-296-795.svg" alt=""></span>
+      <span class="a knob" style="left:7px;top:7px;width:34px;height:34px"><img src="assets/neuro/vector-296-796.svg" alt=""></span>
+      <span class="t moon" style="left:48px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <a class="a gh" data-in data-link="github-neurolearning" data-magnetic="0.25" style="left:70px;top:538px;width:242px;height:55px;--in:in-up;--d:800">
+      <span class="a" style="left:0px;top:0px;width:242px;height:55px"><img src="assets/neuro/vector-296-964.svg" alt=""></span>
+      <span class="t ghtext" style="left:33px;top:14px;font:400 21px/normal 'Inter',sans-serif;color:#ffffff"><span class="ar">↗</span> Ver en GitHub</span>
+    </a>
+    
+  </div>
+</section>
+
+
+<!-- ============ Kronos · Juli (Figma 296:799) ============ -->
+<section class="screen j-proj j-kronos" data-route="/proyectos/kronos" data-title="Kronos · Juli" data-back="/proyectos" data-prev="/proyectos/neurolearning" data-next="/proyectos/speak-up">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/kronos/vector-296-800.svg" alt=""></div>
+    <div class="a par breathe" data-in style="left:660px;top:0px;width:780px;height:772px;--in:in-scale;--d:100;--dur:1.6s;--depth:14;--bd:12s"><img src="assets/kronos/vector-296-801.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:883.9px;width:1440px;height:141px;--in:in-rise;--d:150;--dur:1.4s;--depth:8"><img src="assets/kronos/vector-296-802.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:490px;top:37px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:80">Inicio</a>
+    <div class="a npill" data-in style="left:586px;top:22px;width:160px;height:49px;--in:in-fade;--d:250"><img src="assets/kronos/vector-296-805.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/proyectos" style="left:616px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:130">Proyectos</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:781px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:969px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#352633;--in:in-down;--d:230">Contacto</a>
+    <div class="a" data-in style="left:70px;top:87.5px;width:1315px;height:1px;--in:in-wipe;--d:300"><img src="assets/kronos/vector-296-811.svg" alt=""></div>
+    <a class="t back" data-in href="#/proyectos" style="left:75px;top:115px;font:400 18px/normal 'Inter',sans-serif;color:#352633;--in:in-left;--d:200"><span class="ar">←</span> Volver a proyectos</a>
+    <p class="t jtitle" data-in style="left:73px;top:184px;font:700 64px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:300">Kronos</p>
+    <p class="t sub" data-in style="left:76px;top:279px;font:400 25px/normal 'Inter',sans-serif;color:#789c91;--in:in-up;--d:400">Organización que se adapta a tu equipo.</p>
+    <p class="t" data-in style="left:76px;top:362px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:480">Plataforma para organizar proyectos,</p>
+    <p class="t" data-in style="left:76px;top:400px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:540">tareas y calendarios de forma colaborativa.</p>
+    <p class="t" data-in style="left:76px;top:438px;font:400 23px/normal 'Inter',sans-serif;color:#352633;--in:in-up;--d:600">Una propuesta de trabajo grupal.</p>
+    <div class="a" data-in style="left:75px;top:327.5px;width:110px;height:5px;--in:in-wipe;--d:550"><img src="assets/kronos/vector-296-818.svg" alt=""></div>
+    <p class="t tgrp" data-in style="left:76px;top:493px;font:700 16px/normal 'Inter',sans-serif;color:#789c91;--in:in-up;--d:700">TRABAJO GRUPAL</p>
+    <div class="a" data-in style="left:70px;top:694.5px;width:1315px;height:1px;--in:in-wipe;--d:650"><img src="assets/kronos/vector-296-821.svg" alt=""></div>
+    <div class="a hero" data-in data-zoom="assets/kronos/kronos-principal-zoom-296-825.webp" data-tilt="4" aria-label="Kronos — lista de tareas" style="left:655px;top:166px;width:725px;height:465px;--in:in-right;--d:300;--dur:1.3s"><img class="photo" src="assets/kronos/kronos-principal-296-825.webp" alt="Kronos — lista de tareas" width="725" height="465" loading="lazy" decoding="async"></div>
+    <button class="a gal" data-in type="button" data-zoom="assets/kronos/kronos-galeria-1-zoom-296-829.webp" aria-label="Kronos — página de inicio" style="left:75px;top:738px;width:410px;height:222px;--in:in-up;--d:850"><img class="photo" src="assets/kronos/kronos-galeria-1-296-829.webp" alt="Kronos — página de inicio" width="410" height="222" loading="lazy" decoding="async"></button>
+    <button class="a gal" data-in type="button" data-zoom="assets/kronos/kronos-galeria-2-zoom-296-833.webp" aria-label="Kronos — calendario" style="left:520px;top:738px;width:410px;height:222px;--in:in-up;--d:950"><img class="photo" src="assets/kronos/kronos-galeria-2-296-833.webp" alt="Kronos — calendario" width="410" height="222" loading="lazy" decoding="async"></button>
+    <button class="a gal" data-in type="button" data-zoom="assets/kronos/kronos-galeria-3-zoom-296-837.webp" aria-label="Kronos — lista de tareas" style="left:965px;top:738px;width:410px;height:222px;--in:in-up;--d:1050"><img class="photo" src="assets/kronos/kronos-galeria-3-296-837.webp" alt="Kronos — lista de tareas" width="410" height="222" loading="lazy" decoding="async"></button>
+    <p class="t cap" data-in style="left:1260px;top:976px;font:400 14px/normal 'Inter',sans-serif;color:#8c7587;--in:in-fade;--d:1300">Kronos</p>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1314px;top:22px;width:82px;height:48px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:82px;height:43px"><img src="assets/kronos/vector-296-919.svg" alt=""></span>
+      <span class="a knob" style="left:7px;top:7px;width:34px;height:34px"><img src="assets/kronos/vector-296-920.svg" alt=""></span>
+      <span class="t moon" style="left:48px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <a class="a gh" data-in data-link="github-kronos" data-magnetic="0.25" style="left:76px;top:534px;width:242px;height:55px;--in:in-up;--d:800">
+      <span class="a" style="left:0px;top:0px;width:242px;height:55px"><img src="assets/kronos/vector-296-961.svg" alt=""></span>
+      <span class="t ghtext" style="left:33px;top:14px;font:400 21px/normal 'Inter',sans-serif;color:#ffffff"><span class="ar">↗</span> Ver en GitHub</span>
+    </a>
+    
+  </div>
+</section>
+
+
+<!-- ============ Speak UP · Juli (Figma 299:166) ============ -->
+<section class="screen j-proj j-speak" data-route="/proyectos/speak-up" data-title="Speak UP · Juli" data-back="/proyectos" data-prev="/proyectos/kronos" data-next="/proyectos/neurolearning">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/speak/vector-299-167.svg" alt=""></div>
+    <div class="a par breathe" data-in style="left:715px;top:10px;width:725px;height:770px;--in:in-scale;--d:100;--dur:1.6s;--depth:14;--bd:12s"><img src="assets/speak/vector-299-168.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:911.96px;width:1440px;height:113px;--in:in-rise;--d:150;--dur:1.4s;--depth:8"><img src="assets/speak/vector-299-169.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:492px;top:36px;font:400 21px/normal 'Inter',sans-serif;color:#2b2630;--in:in-down;--d:80">Inicio</a>
+    <div class="a npill" data-in style="left:585px;top:21px;width:163px;height:49px;--in:in-fade;--d:250"><img src="assets/speak/vector-299-172.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/proyectos" style="left:608px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#2b2630;--in:in-down;--d:130">Proyectos</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:782px;top:35px;font:400 21px/normal 'Inter',sans-serif;color:#2b2630;--in:in-down;--d:180">Sobre mí</a>
+    <a class="t nav-i" data-in href="#/contacto" style="left:971px;top:35px;font:400 21px/normal 'Inter',sans-serif;color:#2b2630;--in:in-down;--d:230">Contacto</a>
+    <div class="a" data-in style="left:70px;top:87.5px;width:1315px;height:1px;--in:in-wipe;--d:300"><img src="assets/speak/vector-299-176.svg" alt=""></div>
+    <a class="t back" data-in href="#/proyectos" style="left:75px;top:115px;font:400 18px/normal 'Inter',sans-serif;color:#302831;--in:in-left;--d:200"><span class="ar">←</span> Volver a proyectos</a>
+    <p class="t jtitle" data-in style="left:74px;top:184px;font:700 66px/normal 'Inter',sans-serif;color:#302831;--in:in-up;--d:300">Speak UP</p>
+    <p class="t sub" data-in style="left:77px;top:279px;font:400 25px/normal 'Inter',sans-serif;color:#386779;--in:in-up;--d:400">Comunicar también es participar.</p>
+    <div class="a" data-in style="left:73.5px;top:328.5px;width:107px;height:5px;--in:in-wipe;--d:550"><img src="assets/speak/vector-299-181.svg" alt=""></div>
+    <p class="t" data-in style="left:76px;top:363px;font:400 23px/normal 'Inter',sans-serif;color:#302831;--in:in-up;--d:480">Una herramienta de comunicación aumentativa</p>
+    <p class="t" data-in style="left:76px;top:400px;font:400 23px/normal 'Inter',sans-serif;color:#302831;--in:in-up;--d:540">y alternativa que utiliza pictogramas</p>
+    <p class="t" data-in style="left:76px;top:437px;font:400 23px/normal 'Inter',sans-serif;color:#302831;--in:in-up;--d:600">para construir y expresar mensajes.</p>
+    <p class="t tgrp" data-in style="left:77px;top:487px;font:700 16px/normal 'Inter',sans-serif;color:#386779;--in:in-up;--d:700">TRABAJO GRUPAL</p>
+    <a class="a gh" data-in data-link="github-speakup" data-magnetic="0.25" style="left:70px;top:533px;width:242px;height:55px;--in:in-up;--d:800">
+      <span class="a" style="left:0px;top:0px;width:242px;height:55px"><img src="assets/speak/vector-299-186.svg" alt=""></span>
+      <span class="t ghtext" style="left:33px;top:14px;font:400 21px/normal 'Inter',sans-serif;color:#ffffff"><span class="ar">↗</span> Ver en GitHub</span>
+    </a>
+    <div class="a" data-in style="left:867px;top:208.5px;width:425px;height:1px;--in:in-wipe;--d:900"><img src="assets/speak/vector-299-188.svg" alt=""></div>
+    <div class="a" data-in style="left:75px;top:712.35px;width:1288px;height:2px;--in:in-wipe;--d:650"><img src="assets/speak/vector-299-189.svg" alt=""></div>
+    <p class="t mas" data-in style="left:75px;top:735px;font:400 17px/normal 'Inter',sans-serif;color:#365f70;--in:in-up;--d:900">MÁS DEL PROYECTO</p>
+    <button class="a more" data-in type="button" data-zoom="assets/speak/speak-logo-zoom-299-194.webp" aria-label="Logo de Speak UP" style="left:74px;top:773px;width:392px;height:212px;--in:in-up;--d:1000">
+      <span class="a mframe" style="left:0px;top:0px;width:392px;height:212px"><img src="assets/speak/vector-299-191.svg" alt=""></span>
+      <span class="a" style="left:49px;top:7px;width:292px;height:195px"><img class="photo" src="assets/speak/speak-logo-299-194.webp" alt="Logo de Speak UP" width="292" height="195" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a more" data-in type="button" data-zoom="assets/speak/speak-registro-zoom-299-195.webp" aria-label="Speak UP — registro y tablero" style="left:494px;top:773px;width:392px;height:212px;--in:in-up;--d:1100">
+      <span class="a mframe" style="left:0px;top:0px;width:392px;height:212px"><img src="assets/speak/vector-299-192.svg" alt=""></span>
+      <span class="a" style="left:69px;top:14px;width:99.5px;height:185px"><img class="photo" src="assets/speak/speak-registro-299-195.webp" alt="Speak UP — crear cuenta" width="99.5" height="185" loading="lazy" decoding="async"></span>
+      <span class="a" style="left:211px;top:14px;width:97px;height:185px"><img class="photo" src="assets/speak/speak-pantalla-a-299-198.webp" alt="Speak UP — tablero" width="97" height="185" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a more" data-in type="button" data-zoom="assets/speak/speak-pantalla-b-zoom-299-196.webp" aria-label="Speak UP — tableros de pictogramas" style="left:914px;top:773px;width:450px;height:212px;--in:in-up;--d:1200">
+      <span class="a mframe" style="left:0px;top:0px;width:450px;height:212px"><img src="assets/speak/vector-299-193.svg" alt=""></span>
+      <span class="a" style="left:87px;top:17px;width:97px;height:185px"><img class="photo" src="assets/speak/speak-pantalla-b-299-196.webp" alt="Speak UP — tablero" width="97" height="185" loading="lazy" decoding="async"></span>
+      <span class="a" style="left:256px;top:14px;width:97px;height:185px"><img class="photo" src="assets/speak/speak-pantalla-c-299-197.webp" alt="Speak UP — tablero" width="97" height="185" loading="lazy" decoding="async"></span>
+    </button>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1303px;top:23px;width:82px;height:48px;--in:in-fade;--d:300">
+      <span class="a" style="left:0px;top:3px;width:82px;height:43px"><img src="assets/speak/vector-299-199.svg" alt=""></span>
+      <span class="a knob" style="left:7px;top:7px;width:34px;height:34px"><img src="assets/speak/vector-299-200.svg" alt=""></span>
+      <span class="t moon" style="left:48px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <div class="a phone" data-in data-zoom data-tilt="8" data-hover aria-label="Speak UP — pantalla de números" style="left:959.63px;top:118.63px;width:296.4px;height:565.27px;--in:in-up;--d:400;--dur:1.3s"><img class="photo" src="assets/speak/speak-telefono-299-251.webp" alt="Speak UP — pantalla de números" width="296.5" height="565.5" loading="lazy" decoding="async"></div>
+    
+  </div>
+</section>
+
+
+<!-- ============ Contacto · Juli (Figma 297:975) ============ -->
+<section class="screen j-contacto" data-route="/contacto" data-title="Contacto · Juli" >
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/contacto/vector-297-976.svg" alt=""></div>
+    <a class="t nav-i" data-in href="#/" style="left:480px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#32132f;--in:in-down;--d:80">Inicio</a>
+    <a class="t nav-i" data-in href="#/proyectos" style="left:607px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#32132f;--in:in-down;--d:130">Proyectos</a>
+    <a class="t nav-i" data-in href="#/sobre-mi" style="left:769px;top:34px;font:400 21px/normal 'Inter',sans-serif;color:#32132f;--in:in-down;--d:180">Sobre mí</a>
+    <div class="a npill" data-in style="left:891px;top:22px;width:148px;height:47px;--in:in-fade;--d:250"><img src="assets/contacto/vector-297-983.svg" alt=""></div>
+    <a class="t nav-i on" data-in href="#/contacto" style="left:918px;top:33px;font:400 21px/normal 'Inter',sans-serif;color:#32132f;--in:in-down;--d:230">Contacto</a>
+    <button class="a jtoggle" data-in type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1310px;top:21px;width:82px;height:48px;--in:in-fade;--d:300">
+      <span class="a tg-bg" style="left:17px;top:9px;width:30px;height:30px"><img src="assets/contacto/vector-297-986.svg" alt=""></span>
+      <span class="a" style="left:0px;top:3px;width:82px;height:43px"><img src="assets/contacto/vector-297-1027.svg" alt=""></span>
+      <span class="a knob" style="left:7px;top:7px;width:34px;height:34px"><img src="assets/contacto/vector-297-1028.svg" alt=""></span>
+      <span class="t moon" style="left:48px;top:0px;font:400 40px/normal 'Inter',sans-serif;color:#ffffff">☾</span>
+    </button>
+    <div class="a" data-in style="left:70px;top:83.5px;width:1322px;height:1px;--in:in-wipe;--d:300"><img src="assets/contacto/vector-297-988.svg" alt=""></div>
+    <p class="t jtitle jbig" data-in style="left:105px;top:195px;font:700 88px/normal 'Inter',sans-serif;color:#35112f;--in:in-up;--d:250;--dur:1.2s">CONTACTO</p>
+    <div class="a" data-in style="left:110px;top:316px;width:130px;height:13px;--in:in-wipe;--d:600"><img src="assets/contacto/vector-297-991.svg" alt=""></div>
+    <p class="t lead" data-in style="left:108px;top:357px;font:400 30px/normal 'Inter',sans-serif;color:#35112f;--in:in-up;--d:500">Escribime, conectemos o</p>
+    <p class="t lead" data-in style="left:108px;top:396px;font:400 30px/normal 'Inter',sans-serif;color:#35112f;--in:in-up;--d:560">conversemos sobre algún proyecto.</p>
+    <div class="a" data-in style="left:713px;top:200px;width:2px;height:730px;--in:in-wipe-up;--d:400"><img src="assets/contacto/vector-297-994.svg" alt=""></div>
+    <div class="a par portrait3" data-in style="left:738px;top:163px;width:639px;height:772px;--in:in-right;--d:300;--dur:1.3s;--depth:10"><img class="photo" src="assets/contacto/retrato-297-995.webp" alt="Retrato de Juli: mitad foto, mitad código" width="639" height="772" loading="lazy" decoding="async"></div>
+    <a class="a clink" data-in data-link="github" aria-label="GitHub" style="left:108.25px;top:493.25px;width:510px;height:79px;--in:in-left;--d:650">
+      <span class="a cl-bg" style="left:0px;top:0px;width:510px;height:79px"><svg aria-hidden="true" focusable="false" width="510" height="79" viewBox="0 0 510 79" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M470.75 0.75H38.75C17.7632 0.75 0.75 17.7632 0.75 38.75V39.75C0.75 60.7368 17.7632 77.75 38.75 77.75H470.75C491.737 77.75 508.75 60.7368 508.75 39.75V38.75C508.75 17.7632 491.737 0.75 470.75 0.75Z" fill="#FFF8FB" fill-opacity="0.7" stroke-width="1.5" stroke="#3C2039"/> </svg></span>
+      <span class="a cl-ib" style="left:34.75px;top:12.75px;width:80px;height:53px"><img src="assets/contacto/vector-297-1005.svg" alt=""></span>
+      <span class="t cl-t" style="left:144.75px;top:20.75px;font:700 29px/normal 'Inter',sans-serif;color:#32132f">GitHub</span>
+      <span class="a cl-ar" style="left:445.87px;top:26.5px;width:22px;height:22px"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.884766 20.25L19.8848 1.25M19.8848 19.25V1.25H1.88477" stroke-width="2.5" stroke="#32132F"/> </svg></span>
+      <span class="a cl-ic" style="left:57.75px;top:22.75px;width:33px;height:33px"><svg aria-hidden="true" focusable="false" width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#u35-clip0_297_1031)"> <mask id="u35-mask0_297_1031" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="33" height="33"> <path d="M0 0H33V33H0V0Z" fill="white"/> </mask> <g mask="url(#u35-mask0_297_1031)"> <path d="M16.5 0C7.38375 0 0 7.38375 0 16.5C0 23.8013 4.72312 29.9681 11.2819 32.1544C12.1069 32.2988 12.4162 31.8038 12.4162 31.3706C12.4162 30.9788 12.3956 29.6794 12.3956 28.2975C8.25 29.0606 7.1775 27.2869 6.8475 26.3588C6.66188 25.8844 5.8575 24.42 5.15625 24.0281C4.57875 23.7188 3.75375 22.9556 5.13562 22.935C6.435 22.9144 7.36312 24.1313 7.6725 24.6263C9.1575 27.1219 11.5294 26.4206 12.4781 25.9875C12.6225 24.915 13.0556 24.1931 13.53 23.7806C9.85875 23.3681 6.0225 21.945 6.0225 15.6338C6.0225 13.8394 6.66188 12.3544 7.71375 11.1994C7.54875 10.7869 6.97125 9.09563 7.87875 6.82688C7.87875 6.82688 9.26062 6.39375 12.4162 8.51813C13.7362 8.14688 15.1388 7.96125 16.5413 7.96125C17.9438 7.96125 19.3463 8.14688 20.6663 8.51813C23.8219 6.37313 25.2038 6.82688 25.2038 6.82688C26.1112 9.09563 25.5338 10.7869 25.3688 11.1994C26.4206 12.3544 27.06 13.8188 27.06 15.6338C27.06 21.9656 23.2031 23.3681 19.5319 23.7806C20.13 24.2963 20.6456 25.2863 20.6456 26.8331C20.6456 29.04 20.625 30.8138 20.625 31.3706C20.625 31.8038 20.9344 32.3194 21.7594 32.1544C25.0349 31.0485 27.8811 28.9433 29.8975 26.1351C31.914 23.3269 32.999 19.9571 33 16.5C33 7.38375 25.6163 0 16.5 0Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/> </g> </g> <defs> <clipPath id="u35-clip0_297_1031"> <rect width="33" height="33" fill="white"/> </clipPath> </defs> </svg></span>
+    </a>
+    <a class="a clink" data-in data-link="linkedin" aria-label="LinkedIn" style="left:108.25px;top:594.25px;width:510px;height:79px;--in:in-left;--d:750">
+      <span class="a cl-bg" style="left:0px;top:0px;width:510px;height:79px"><svg aria-hidden="true" focusable="false" width="510" height="79" viewBox="0 0 510 79" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M470.75 0.75H38.75C17.7632 0.75 0.75 17.7632 0.75 38.75V39.75C0.75 60.7368 17.7632 77.75 38.75 77.75H470.75C491.737 77.75 508.75 60.7368 508.75 39.75V38.75C508.75 17.7632 491.737 0.75 470.75 0.75Z" fill="#FFF8FB" fill-opacity="0.7" stroke-width="1.5" stroke="#3C2039"/> </svg></span>
+      <span class="a cl-ib" style="left:34.75px;top:12.75px;width:80px;height:53px"><img src="assets/contacto/vector-297-1011.svg" alt=""></span>
+      <span class="t cl-t" style="left:61.75px;top:21.75px;width:26px;text-align:center;font:700 28px/normal 'Inter',sans-serif;color:#32132f">in</span>
+      <span class="t cl-ar" style="left:144.75px;top:20.75px;font:700 29px/normal 'Inter',sans-serif;color:#32132f">LinkedIn</span>
+      <span class="a cl-ic" style="left:445.87px;top:26.5px;width:22px;height:22px"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.884766 20.25L19.8848 1.25M19.8848 19.25V1.25H1.88477" stroke-width="2.5" stroke="#32132F"/> </svg></span>
+    </a>
+    <a class="a clink" data-in data-link="instagram" aria-label="Instagram" style="left:108.25px;top:695.25px;width:510px;height:79px;--in:in-left;--d:850">
+      <span class="a cl-bg" style="left:0px;top:0px;width:510px;height:79px"><svg aria-hidden="true" focusable="false" width="510" height="79" viewBox="0 0 510 79" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M470.75 0.75H38.75C17.7632 0.75 0.75 17.7632 0.75 38.75V39.75C0.75 60.7368 17.7632 77.75 38.75 77.75H470.75C491.737 77.75 508.75 60.7368 508.75 39.75V38.75C508.75 17.7632 491.737 0.75 470.75 0.75Z" fill="#FFF8FB" fill-opacity="0.7" stroke-width="1.5" stroke="#3C2039"/> </svg></span>
+      <span class="a cl-ib" style="left:34.75px;top:12.75px;width:80px;height:53px"><img src="assets/contacto/vector-297-1017.svg" alt=""></span>
+      <span class="t cl-t" style="left:144.75px;top:20.75px;font:700 29px/normal 'Inter',sans-serif;color:#32132f">Instagram</span>
+      <span class="a cl-ar" style="left:445.87px;top:26.5px;width:22px;height:22px"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.884766 20.25L19.8848 1.25M19.8848 19.25V1.25H1.88477" stroke-width="2.5" stroke="#32132F"/> </svg></span>
+      <span class="a cl-ic" style="left:53.75px;top:19.75px;width:39px;height:39px"><svg aria-hidden="true" focusable="false" width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M12.1306 1.73225C14.0367 1.6445 14.6445 1.625 19.5 1.625C24.3555 1.625 24.9633 1.64612 26.8678 1.73225C28.7723 1.81837 30.0722 2.12225 31.2097 2.56263C32.4009 3.01275 33.4815 3.71637 34.3752 4.62637C35.2852 5.5185 35.9873 6.5975 36.4358 7.79025C36.8778 8.92775 37.18 10.2278 37.2677 12.129C37.3555 14.0384 37.375 14.6461 37.375 19.5C37.375 24.3539 37.3539 24.9632 37.2677 26.8694C37.1816 28.7706 36.8778 30.0706 36.4358 31.2081C35.987 32.4009 35.2839 33.4817 34.3752 34.3752C33.4815 35.2852 32.4009 35.9873 31.2097 36.4358C30.0722 36.8778 28.7722 37.18 26.871 37.2677C24.9632 37.3555 24.3555 37.375 19.5 37.375C14.6445 37.375 14.0367 37.3539 12.1306 37.2677C10.2294 37.1816 8.92938 36.8778 7.79187 36.4358C6.59907 35.987 5.51831 35.2839 4.62475 34.3752C3.71569 33.4823 3.01201 32.4021 2.56263 31.2097C2.12225 30.0722 1.82 28.7722 1.73225 26.871C1.6445 24.9616 1.625 24.3539 1.625 19.5C1.625 14.6461 1.64612 14.0367 1.73225 12.1322C1.81837 10.2277 2.12225 8.92775 2.56263 7.79025C3.01249 6.59773 3.71673 5.51752 4.62637 4.62475C5.51883 3.71589 6.59846 3.01222 7.79025 2.56263C8.92775 2.12225 10.2294 1.82 12.1306 1.73225ZM26.7215 4.94975C24.8365 4.86363 24.271 4.84575 19.4984 4.84575C14.7257 4.84575 14.1602 4.86363 12.2752 4.94975C10.5316 5.02938 9.58588 5.32025 8.95538 5.56562C8.12175 5.89062 7.52537 6.27575 6.89975 6.90138C6.30618 7.47791 5.8497 8.18041 5.564 8.957C5.31862 9.5875 5.02775 10.5332 4.94813 12.2769C4.862 14.1619 4.84412 14.7274 4.84412 19.5C4.84412 24.2726 4.862 24.8381 4.94813 26.7231C5.02775 28.4667 5.31862 29.4125 5.564 30.043C5.85 30.8181 6.30662 31.5217 6.89975 32.0986C7.47662 32.6917 8.18025 33.1484 8.95538 33.4344C9.58588 33.6798 10.5316 33.9706 12.2752 34.0503C14.1602 34.1364 14.7241 34.1543 19.4984 34.1543C24.2726 34.1543 24.8365 34.1364 26.7215 34.0503C28.4651 33.9706 29.4109 33.6798 30.0414 33.4344C30.875 33.1094 31.4714 32.7243 32.097 32.0986C32.6901 31.5217 33.1467 30.8181 33.4327 30.043C33.6781 29.4125 33.969 28.4667 34.0486 26.7231C34.1348 24.8381 34.1526 24.2726 34.1526 19.5C34.1526 14.7274 34.1348 14.1619 34.0486 12.2769C33.969 10.5332 33.6781 9.5875 33.4327 8.957C33.1077 8.12337 32.7226 7.527 32.097 6.90138C31.5205 6.30781 30.818 5.85132 30.0414 5.56562C29.4109 5.32025 28.4651 5.02938 26.7215 4.94975ZM17.2153 25.0104C18.4903 25.5412 19.9101 25.6128 21.2321 25.213C22.5542 24.8133 23.6964 23.967 24.4637 22.8186C25.2311 21.6703 25.576 20.2912 25.4395 18.9168C25.3029 17.5424 24.6935 16.2581 23.7153 15.2831C23.0916 14.6599 22.3376 14.1827 21.5074 13.8859C20.6772 13.589 19.7916 13.48 18.9142 13.5665C18.0368 13.653 17.1895 13.933 16.4333 14.3863C15.6771 14.8396 15.0308 15.455 14.541 16.188C14.0512 16.9211 13.7299 17.7536 13.6005 18.6257C13.471 19.4978 13.5365 20.3877 13.7923 21.2315C14.048 22.0752 14.4877 22.8517 15.0795 23.5052C15.6714 24.1586 16.4008 24.6727 17.2153 25.0104ZM13.0033 13.0033C13.8564 12.1501 14.8693 11.4733 15.984 11.0116C17.0987 10.5499 18.2934 10.3122 19.5 10.3122C20.7066 10.3122 21.9013 10.5499 23.016 11.0116C24.1307 11.4733 25.1436 12.1501 25.9967 13.0033C26.8499 13.8564 27.5267 14.8693 27.9884 15.984C28.4501 17.0987 28.6878 18.2934 28.6878 19.5C28.6878 20.7066 28.4501 21.9013 27.9884 23.016C27.5267 24.1307 26.8499 25.1436 25.9967 25.9967C24.2737 27.7198 21.9368 28.6878 19.5 28.6878C17.0632 28.6878 14.7263 27.7198 13.0033 25.9967C11.2802 24.2737 10.3122 21.9368 10.3122 19.5C10.3122 17.0632 11.2802 14.7263 13.0033 13.0033ZM30.7255 11.6805C30.9369 11.4811 31.1062 11.2412 31.2232 10.9752C31.3403 10.7092 31.4028 10.4224 31.4071 10.1318C31.4113 9.84115 31.3572 9.55264 31.2479 9.28332C31.1386 9.01399 30.9765 8.76933 30.7709 8.56381C30.5654 8.3583 30.3208 8.19611 30.0514 8.08684C29.7821 7.97758 29.4936 7.92346 29.203 7.9277C28.9124 7.93193 28.6256 7.99444 28.3595 8.11151C28.0935 8.22858 27.8537 8.39783 27.6542 8.60925C27.2664 9.02042 27.054 9.56657 27.0623 10.1318C27.0705 10.6969 27.2987 11.2367 27.6984 11.6364C28.0981 12.0361 28.6378 12.2642 29.203 12.2725C29.7682 12.2807 30.3143 12.0684 30.7255 11.6805Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/> </svg></span>
+    </a>
+    <a class="a clink" data-in data-link="email" aria-label="Email" style="left:108.25px;top:796.25px;width:510px;height:79px;--in:in-left;--d:950">
+      <span class="a cl-bg" style="left:0px;top:0px;width:510px;height:79px"><svg aria-hidden="true" focusable="false" width="510" height="79" viewBox="0 0 510 79" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M470.75 0.75H38.75C17.7632 0.75 0.75 17.7632 0.75 38.75V39.75C0.75 60.7368 17.7632 77.75 38.75 77.75H470.75C491.737 77.75 508.75 60.7368 508.75 39.75V38.75C508.75 17.7632 491.737 0.75 470.75 0.75Z" fill="#FFF8FB" fill-opacity="0.7" stroke-width="1.5" stroke="#3C2039"/> </svg></span>
+      <span class="a cl-ib" style="left:34.75px;top:12.75px;width:80px;height:53px"><img src="assets/contacto/vector-297-1023.svg" alt=""></span>
+      <span class="t cl-t" style="left:144.75px;top:20.75px;font:700 29px/normal 'Inter',sans-serif;color:#32132f">Email</span>
+      <span class="a cl-ar" style="left:445.87px;top:26.5px;width:22px;height:22px"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0.884766 20.25L19.8848 1.25M19.8848 19.25V1.25H1.88477" stroke-width="2.5" stroke="#32132F"/> </svg></span>
+      <span class="a cl-ic" style="left:57.75px;top:23.75px;width:32px;height:32px"><svg aria-hidden="true" focusable="false" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M32 6.00027V26.0003C32 27.1353 31.135 28.0003 30 28.0003H28V9.84927L16 18.4693L4 9.84927V28.0003H2C0.865 28.0003 0 27.1353 0 26.0003V6.00027C0 5.43227 0.214 4.93227 0.573 4.57827C0.75987 4.39106 0.982529 4.2434 1.2277 4.1441C1.47286 4.04479 1.73552 3.99588 2 4.00027H2.667L16 13.6673L29.333 4.00027H30C30.568 4.00027 31.068 4.21427 31.427 4.57827C31.786 4.93227 32 5.43227 32 6.00027Z" fill="black"/> </svg></span>
+    </a>
+    
+  </div>
+</section>
+
+</main>
+<p class="rotate-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Girá el celular para verlo en grande</p>
+<a class="home-link" href="../" aria-label="Volver a elegir portfolio"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span>Portfolios</span></a>
+<script>
+/* ✏️ Links reales: reemplazá estos valores */
+const LINKS = {
+  github: 'https://github.com/',
+  linkedin: 'https://www.linkedin.com/',
+  instagram: 'https://www.instagram.com/',
+  email: 'mailto:tu-mail@ejemplo.com',
+  'github-neurolearning': 'https://github.com/',
+  'github-kronos': 'https://github.com/',
+  'github-speakup': 'https://github.com/'
+};
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (!url) return;
+  a.href = url;
+  if (url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+
+/* Retrato: línea de escaneo que separa "humano" y "coder" */
+document.querySelectorAll('.scan').forEach(scan => {
+  const screen = scan.closest('.screen');
+  scan.addEventListener('pointermove', e => {
+    const r = scan.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(.92, Math.max(.05, (e.clientY - r.top) / r.height));
+    scan.style.setProperty('--x', x.toFixed(4));
+    scan.style.setProperty('--y', y.toFixed(4));
+    scan.classList.add('on');
+    screen.classList.toggle('is-h', x < .475);
+    screen.classList.toggle('is-c', x >= .475);
+  });
+  scan.addEventListener('pointerleave', () => {
+    scan.classList.remove('on');
+    screen.classList.remove('is-h', 'is-c');
+  });
+});
+</script>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

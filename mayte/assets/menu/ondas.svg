@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440.52" height="193" viewBox="0 0 1440.52 193" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="04-Ondas-inferiores">
+<path id="Vector" d="M0.158798 0C130.159 9 161.159 160 324.159 174C479.159 188 570.159 71 735.159 79C892.159 85 961.159 141 1090.16 115C1245.16 83 1300.16 34 1440.16 58V193H0.158798V0Z" fill="url(#paint0_linear_0_22)"/>
+<path id="Vector_2" opacity="0.65" d="M615.159 193C749.159 108 828.159 69 973.159 85C1131.16 102 1241.16 211 1440.16 53V193H615.159Z" fill="url(#paint1_linear_0_22)"/>
+<path id="Vector_3" opacity="0.7" d="M0.158798 5C143.159 28 197.159 174 342.159 162C493.159 150 552.159 63 712.159 85C861.159 105 942.159 174 1092.16 157C1233.16 143 1334.16 96 1440.16 55" stroke-width="2" stroke="url(#paint2_linear_0_22)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_22" x1="0.158798" y1="0" x2="50.9806" y2="379.188" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B2FFF0"/>
+<stop offset="0.45" stop-color="#6BE5E4"/>
+<stop offset="0.72" stop-color="#9BAFFF"/>
+<stop offset="1" stop-color="#E9C1F4"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_22" x1="615.159" y1="179" x2="673.416" y2="-95.6424" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8F6F0"/>
+<stop offset="0.3" stop-color="#5EDEE5"/>
+<stop offset="0.65" stop-color="#B2A2FF"/>
+<stop offset="1" stop-color="#E4C3F6"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_22" x1="0.158798" y1="162.7" x2="34.29" y2="-148.962" gradientUnits="userSpaceOnUse">
+<stop stop-color="#19D6CF"/>
+<stop offset="0.48" stop-color="#75ADF7"/>
+<stop offset="1" stop-color="#AC80F3"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="777.579" height="265.5" viewBox="0 0 777.579 265.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="05-Lineas-orbitales">
+<path id="Vector" d="M1.32745 210.952C44.3348 131.897 232.905 84.8636 408.243 36.8299C608.944 -16.2073 753.405 -16.2073 775.46 79.8601C790.898 154.913 597.917 216.956 389.496 244.976C197.617 270.994 17.8687 280.001 1.32745 210.952Z" stroke-width="2.5" stroke="url(#paint0_linear_0_10)"/>
+<path id="Vector_2" opacity="0.55" d="M132.327 231.25C262.327 248.25 421.327 222.25 536.327 191.25" stroke-width="4" stroke-linecap="round" stroke="#A999F5"/>
+<path id="Vector_3" opacity="0.55" d="M179.327 241.25C320.327 251.25 453.327 218.25 545.327 202.25" stroke-width="2" stroke="#C5A5F5"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="1.32745" y1="264.25" x2="161.394" y2="-207.431" gradientUnits="userSpaceOnUse">
+<stop stop-color="#19D6CF"/>
+<stop offset="0.48" stop-color="#75ADF7"/>
+<stop offset="1" stop-color="#AC80F3"/>
+</linearGradient>
+</defs>
+</svg>

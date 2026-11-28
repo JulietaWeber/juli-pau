@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May · Portfolio</title>
+<meta name="description" content="Portfolio de Mayte — comunicación, diseño, accesibilidad y programación.">
+<meta name="theme-color" content="#fff8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff8f4'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' text-anchor='middle' fill='%23073f54'%3EM/%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Iosevka+Charon+Mono&family=Kapakana&family=Kodchasan:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@700&display=swap">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="../shared/engine.css">
+<style>
+
+:root{--page-bg:#fff8f4;--page-bg-dark:#00070b;--stage-bg:#fff8f4;--accent:#8b67c8;--spark:#8b67c8;--navy:#073f54;--hl-bg:rgba(7,63,84,.82);--hl-fg:#fff8f4;--hint:#073f54}
+body{font-family:Inter,system-ui,sans-serif;color:var(--navy)}
+.t{font-family:Inter,system-ui,sans-serif}
+
+/* ---------- elementos comunes ---------- */
+.logo{font-family:'Iosevka Charon Mono',ui-monospace,monospace;font-weight:400;line-height:normal}
+.logo span{display:inline-block}
+.logo .sl{transition:rotate .6s cubic-bezier(.3,1.8,.5,1),color .3s ease;transform-origin:50% 70%}
+.logo:hover .sl{rotate:24deg;color:var(--accent)}
+.logo:hover span:first-child{animation:jelly .6s ease}
+@keyframes jelly{30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.08)}100%{transform:none}}
+
+.toggle svg{overflow:visible}
+.toggle svg path:last-child{transition:translate .6s cubic-bezier(.5,1.7,.4,1)}
+.toggle:hover svg path:last-child{translate:-3px 0}
+html.dark .toggle svg path:last-child{translate:-28px 0}
+html.dark .toggle:hover svg path:last-child{translate:-25px 0}
+
+.caracol .rot{transition:rotate 1.1s cubic-bezier(.5,0,.15,1),scale .5s ease}
+.caracol:hover .rot{rotate:-360deg;scale:1.08}
+.caracol::after{content:"menú";position:absolute;left:50%;top:100%;translate:-50% 0;font:500 14px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--navy);opacity:0;transition:opacity .35s ease,translate .45s cubic-bezier(.2,.9,.25,1);pointer-events:none}
+.caracol[data-return]::after{content:"cerrar"}
+.caracol:hover::after{opacity:1;translate:-50% 10px}
+
+/* flechas "siguiente/anterior" de proyectos */
+.navbtn{border-radius:50%;transition:scale .45s cubic-bezier(.3,1.6,.5,1)}
+.navbtn:hover{scale:1.12}
+.navbtn:active{scale:.92}
+.navbtn svg path{transition:fill .3s ease}
+
+
+/* ---------- 01 · Inicio ---------- */
+.m-home .disc .t{font:700 16px/normal Inter,sans-serif;color:#073f54}
+.m-home .disc .dw{transition:color .35s ease,translate .4s cubic-bezier(.3,1.6,.5,1)}
+.m-home .disc .dw::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .45s cubic-bezier(.65,0,.35,1)}
+.m-home .disc .dw:hover{color:#8b67c8;translate:0 -3px}
+.m-home .disc .dw:hover::after{scale:1 1}
+.m-home .disc .dw-on{color:#8b67c8}
+.m-home .disc:has(.dw:hover) .dw-on:not(:hover){color:#073f54}
+.m-home .portfolio{font:italic 500 64px/normal Kodchasan,sans-serif;color:#06465b}
+.m-home .portfolio .ch:hover{color:#8b67c8}
+.m-home .may{font:400 350px/normal Kapakana,cursive;padding:40px 110px;margin:-40px 0 0 -110px;
+  background:linear-gradient(100deg,#06465b 0 40%,#8b67c8 46%,#3ad0d6 51%,#06465b 57% 100%) 100% 0/330% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  transition:background-position 1.8s cubic-bezier(.65,0,.35,1)}
+.m-home .may:hover{background-position:0 0}
+.m-home .orb{transition:scale .7s cubic-bezier(.3,1.6,.5,1)}
+.m-home .orb:hover{scale:1.1}
+.m-home .lnk .lbl{font:400 29px/normal Inter,sans-serif;color:#525b87;transition:color .35s ease}
+.m-home .lnk:hover .lbl{color:#073f54}
+.m-home .lnk .arr{transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
+.m-home .lnk:hover .arr{translate:10px 0}
+.m-home .lnk .ul{transition:width .6s cubic-bezier(.65,0,.35,1)}
+.m-home .lnk .ul-hide{width:0!important}
+.m-home .lnk:hover .ul{width:var(--ulw)!important}
+
+/* ---------- 02 · Menú ---------- */
+.m-menu .explora{font:italic 400 136px/normal 'Bodoni Moda',serif;color:#072e59;font-optical-sizing:auto;transition:letter-spacing .6s cubic-bezier(.2,.9,.25,1),color .4s}
+.m-menu .explora:hover{letter-spacing:.03em;color:#3b2b8f}
+.m-menu .elige{font:400 25px/normal Kodchasan,sans-serif;color:#072e59}
+.m-menu .esf path{transform-box:fill-box;transform-origin:center;animation:float 6s ease-in-out infinite alternate}
+.m-menu .esf path:nth-child(2){animation-duration:4.4s;animation-delay:-2s}
+.m-menu .row .num{font:400 24px/normal Inter,sans-serif;color:#082e56;transition:color .35s ease,scale .45s cubic-bezier(.3,1.6,.5,1);transform-origin:left center}
+.m-menu .row .lab{font:400 66px/normal Kodchasan,sans-serif;color:#082e56;transition:translate .55s cubic-bezier(.2,.9,.25,1),color .35s ease}
+.m-menu .row .arr{font:400 52px/normal Inter,sans-serif;color:#082e56;transition:translate .5s cubic-bezier(.3,1.6,.5,1),rotate .5s cubic-bezier(.3,1.6,.5,1),color .35s}
+.m-menu .row .line::after{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,#3ad0d6,#8b67c8,#e6a6f3);scale:0 1;transform-origin:left;transition:scale .7s cubic-bezier(.65,0,.35,1)}
+.m-menu .row:hover .lab{translate:18px 0;color:#3b2b8f}
+.m-menu .row:hover .num{color:#8b67c8;scale:1.25}
+.m-menu .row:hover .arr{translate:-6px 0;rotate:-45deg;color:#8b67c8}
+.m-menu .row:hover .line::after{scale:1 1}
+.m-menu .mnav:has(.row:hover) .row:not(:hover) .lab{color:rgba(8,46,86,.45)}
+.m-menu .forma img{transition:filter 1s ease}
+.m-menu:has(.row:nth-child(2):hover) .forma img{filter:hue-rotate(28deg) saturate(1.1)}
+.m-menu:has(.row:nth-child(3):hover) .forma img{filter:hue-rotate(-18deg)}
+.m-menu:has(.row:nth-child(4):hover) .forma img{filter:hue-rotate(55deg) saturate(1.1)}
+
+/* ---------- 03 · Sobre mí ---------- */
+.m-sobre .kicker{font:400 35px/normal Kodchasan,sans-serif;color:#083b58}
+.m-sobre .conoceme{font:italic 400 136px/normal 'Bodoni Moda',serif;color:#073b58;font-optical-sizing:auto;margin:0;
+  padding:20px 40px;margin:-20px 0 0 -40px;
+  background:linear-gradient(100deg,#073b58 0 40%,#8b67c8 46%,#3ad0d6 51%,#073b58 57% 100%) 100% 0/330% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:background-position 1.6s cubic-bezier(.65,0,.35,1)}
+.m-sobre .conoceme:hover{background-position:0 0}
+.m-sobre .intro{font:italic 400 30px/normal Inter,sans-serif;color:#092f50}
+.m-sobre .pill{transition:scale .5s cubic-bezier(.3,1.8,.5,1),rotate .5s cubic-bezier(.3,1.8,.5,1)}
+.m-sobre .pill .t{font:700 30px/normal Inter,sans-serif;color:#092f50}
+.m-sobre .pill:hover{scale:1.1;rotate:-4deg}
+.m-sobre .pill:hover img{filter:saturate(1.5) brightness(1.04)}
+.m-sobre .para .t{font:400 27px/normal Inter,sans-serif;color:#092f50}
+.m-sobre .chip .t{font:400 27px/normal Inter,sans-serif;color:#0b3654;transition:translate .5s cubic-bezier(.2,.9,.25,1),color .35s}
+.m-sobre .chip .ic{transition:rotate .7s cubic-bezier(.3,1.6,.5,1),scale .5s cubic-bezier(.3,1.6,.5,1)}
+.m-sobre .chip:hover .t{translate:8px 0;color:#6a48b0}
+.m-sobre .chip-pluma:hover .ic{rotate:-18deg;scale:1.12}
+.m-sobre .chip-capas:hover .ic{scale:1.15}
+.m-sobre .chip-capas:hover .ic path:first-child{translate:0 -6px;transition:translate .4s cubic-bezier(.3,1.6,.5,1)}
+.m-sobre .chip-capas .ic path{transition:translate .4s cubic-bezier(.3,1.6,.5,1)}
+.m-sobre .chip-estrella:hover .ic{rotate:180deg;scale:1.1}
+.m-sobre .chip:hover .ic path{stroke:#8b67c8;transition:stroke .3s}
+
+
+/* ---------- 04 · Proyectos ---------- */
+.m-proy .row{transition:opacity .45s ease}
+.m-proy .stage:has(.row:hover) .row:not(:hover){opacity:.45}
+.m-proy .row .sph{transition:rotate 1s cubic-bezier(.3,1.3,.5,1),scale .6s cubic-bezier(.3,1.6,.5,1),filter .6s ease}
+.m-proy .row:hover .sph{rotate:200deg;scale:1.1;filter:hue-rotate(40deg) saturate(1.25)}
+.m-proy .row .ttl{transition:letter-spacing .55s cubic-bezier(.2,.9,.25,1),color .35s ease}
+.m-proy .row:hover .ttl{letter-spacing:.05em;color:#6a48b0}
+.m-proy .row .dsc{transition:translate .55s cubic-bezier(.2,.9,.25,1)}
+.m-proy .row:hover .dsc{translate:8px 0}
+.m-proy .row .num{transition:color .3s ease,scale .45s cubic-bezier(.3,1.6,.5,1)}
+.m-proy .row:hover .num{color:#8b67c8;scale:1.25}
+.m-proy .btn-c{transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+.m-proy .btn-c svg path{transition:fill .35s ease,stroke .35s ease}
+.m-proy .row:hover .btn-c{scale:1.15}
+.m-proy .row:hover .btn-c svg path{fill:#8b67c8;stroke:#8b67c8}
+.m-proy .btn-a{transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
+.m-proy .btn-a svg path{transition:stroke .3s ease}
+.m-proy .row:hover .btn-a{translate:4px 0}
+.m-proy .row:hover .btn-a svg path{stroke:#fff}
+.m-proy .sculpt{transition:scale .9s cubic-bezier(.3,1.4,.5,1)}
+.m-proy .sculpt:hover{scale:1.06}
+
+/* ---------- 05–07 · Proyecto ---------- */
+.m-proj .shot{border-radius:24px;transition:transform .6s cubic-bezier(.2,.9,.25,1),filter .45s ease}
+.m-proj .shot:hover{filter:drop-shadow(0 26px 34px rgba(7,63,84,.22));z-index:5}
+.m-proj .phone{border-radius:40px;transition:transform .6s cubic-bezier(.2,.9,.25,1),filter .45s ease}
+.m-proj .phone:hover{filter:drop-shadow(0 26px 34px rgba(53,96,113,.25));z-index:5}
+.m-proj .dato{transition:translate .4s cubic-bezier(.2,.9,.25,1),color .3s}
+.m-proj .dato:hover{translate:6px 0}
+.m-proj .navbtn{border-radius:50%;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+.m-proj .navbtn:hover{scale:1.14}
+.m-proj .navbtn:active{scale:.9}
+.m-proj .navbtn svg path{transition:fill .3s ease}
+.m-proj .navbtn:hover svg path{fill:rgba(139,103,200,.16)}
+.m-proj .navbtn .navbtn-a{transition:translate .45s cubic-bezier(.3,1.6,.5,1)}
+.m-proj .navbtn:hover .navbtn-a{translate:-4px 0}
+.m-proj .nextlink{transition:translate .45s cubic-bezier(.3,1.6,.5,1)}
+.m-proj .nextlink:hover{translate:5px 0}
+.m-proj .nextlink .navbtn-c{transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+.m-proj .nextlink:hover .navbtn-c{scale:1.12}
+.m-proj .nextlink:hover .navbtn-c svg path{fill:rgba(118,160,140,.18)}
+.m-neuro .ttl{transition:color .3s}
+.m-kronos .kicon{transition:rotate .6s cubic-bezier(.3,1.8,.5,1),scale .5s cubic-bezier(.3,1.8,.5,1)}
+.m-kronos .kicon:hover{rotate:-8deg;scale:1.1}
+.m-kronos .ktitle{transition:letter-spacing .6s cubic-bezier(.2,.9,.25,1)}
+.m-kronos .ktitle:hover{letter-spacing:.03em}
+.m-speak .sulogo svg path{transform-box:fill-box;transform-origin:center;transition:translate .4s cubic-bezier(.3,1.8,.5,1)}
+.m-speak .sulogo:hover svg path:nth-child(2){animation:bubble .9s ease-in-out infinite}
+.m-speak .sulogo:hover svg path:nth-child(3){animation:bubble .9s ease-in-out .15s infinite}
+.m-speak .sulogo:hover svg path:nth-child(4){animation:bubble .9s ease-in-out .3s infinite}
+@keyframes bubble{0%,100%{transform:none}40%{transform:translateX(6px) scaleX(1.12)}}
+.m-speak .sutitle{transition:letter-spacing .6s cubic-bezier(.2,.9,.25,1)}
+.m-speak .sutitle:hover{letter-spacing:.03em}
+
+/* ---------- 08 · Contacto ---------- */
+.m-contacto .hablemos .ch:hover{color:#8b67c8}
+.m-contacto .clink{transition:color .3s ease}
+.m-contacto .clink .ar{display:inline-block;transition:rotate .45s cubic-bezier(.3,1.6,.5,1),translate .45s cubic-bezier(.3,1.6,.5,1)}
+.m-contacto .clink:hover .ar{rotate:45deg;translate:3px 2px}
+.m-contacto .clink .lt{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .5s cubic-bezier(.65,0,.35,1)}
+.m-contacto .clink:hover{color:#6a48b0}
+.m-contacto .clink:hover .lt{background-size:100% 2px}
+.m-contacto .star-t{animation:twinkle-t 3.4s ease-in-out infinite}
+@keyframes twinkle-t{0%,100%{transform:none;opacity:1}50%{transform:scale(.6) rotate(90deg);opacity:.6}}
+.m-contacto .copied{position:absolute;left:0;top:-34px;font:600 14px/1 Inter,sans-serif;padding:8px 12px;border-radius:999px;background:#14536b;color:#fff8f4;white-space:nowrap;animation:in-up .4s cubic-bezier(.16,1,.3,1)}
+
+</style>
+</head>
+<body data-key="mayte" data-transition="circle" data-sparkle="✦✧⋆✦">
+<main class="app">
+
+<!-- ============ 01 · INICIO (Figma 272:980) ============ -->
+<section class="screen m-home" data-route="/" data-title="May · Portfolio">
+  <div class="stage">
+    <div class="a par" data-in style="inset:0 47.92% 76.66% 0;--depth:-10;--in:in-drop;--dur:1.4s"><img src="assets/home/top-organic.svg" alt=""></div>
+    <div class="a par" data-in style="inset:42.09% 0 0 42.01%;--depth:14;--in:in-rise;--dur:1.6s;--d:100"><img src="assets/home/bottom-right-wave.svg" alt=""></div>
+    <div class="a par float" data-in style="inset:80.56% 84.31% 0 0;--depth:22;--in:in-rise;--d:250;--fd:6s;--fa:8px"><img src="assets/home/bottom-left-orb.svg" alt=""></div>
+    <div class="a par breathe" data-in style="inset:30.08% 56.29% 35.26% 6.74%;--depth:8;--in:in-scale;--d:200;--dur:1.6s"><img src="assets/home/center-blob.svg" alt=""></div>
+    <div class="a par float orb" data-in data-hover style="inset:12.6% 5.49% 63.96% 77.85%;--depth:-22;--in:in-pop;--d:400;--fd:5s"><img src="assets/home/top-right-orb.svg" alt=""></div>
+    <div class="a par" style="inset:21.58% -5.58% 1.68% 7.38%;--depth:5"><svg class="draw" data-comet="#8b67c8" data-comet-r="5" data-comet-dur="16" style="--d:500;--draw:3.2s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="1415.24" height="787.134" viewBox="0 0 1415.24 787.134" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u0-decorative-orbits" opacity="0.85"> <path id="u0-Vector" d="M70.4644 214.749C-47.5357 355.249 -22.1259 508.495 195.874 496.495C382.874 486.495 504.874 391.495 674.874 346.495C864.874 297.495 1106.87 301.495 1253.87 121.495C1315.87 44.4954 1254.87 -22.5046 1134.87 8.49536C1056.87 29.4954 1007.87 90.4954 964.874 130.495" stroke-width="1.5" stroke="#176D89"/> <path id="u0-Vector_2" d="M1061.87 786.496C1215.87 691.496 1231.87 440.496 1414.87 339.496" stroke-width="1.5" stroke="#CF8DE7"/> </g> </svg></div>
+    <div class="a par" data-in style="inset:25.88% 26.32% 62.01% 33.82%;--depth:-16;--in:in-pop;--d:900"><svg class="twinkle" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="574" height="124" viewBox="0 0 574 124" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u1-starburst"> <path id="u1-Vector" d="M537 0L542 37L574 43L542 48L537 84L532 48L499 43L532 37L537 0Z" fill="#07536C"/> <path id="u1-Vector_2" d="M24 72L28 94L48 98L28 102L24 124L20 102L0 98L20 94L24 72Z" fill="#07536C"/> </g> </svg></div>
+
+    <!-- header -->
+    <a class="t logo" href="#/" aria-label="Inicio" data-in style="inset:2.44% 90.97% 90.92% 5.35%;font-size:53px;color:#073f54;--in:in-fade"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="inset:4.39% 6.04% 93.16% 90.21%"><span class="w" style="inset:-6% -2.78%"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="57" height="28" viewBox="0 0 57 28" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u2-toggle"> <path id="u2-Vector" d="M14.5 1.5H42.5C49.6797 1.5 55.5 7.09644 55.5 14C55.5 20.9036 49.6797 26.5 42.5 26.5H14.5C7.3203 26.5 1.5 20.9036 1.5 14C1.5 7.09644 7.3203 1.5 14.5 1.5Z" stroke-width="3" stroke="#073F54"/> <path id="u2-Vector_2" d="M42.5 23C47.4706 23 51.5 18.9706 51.5 14C51.5 9.02944 47.4706 5 42.5 5C37.5294 5 33.5 9.02944 33.5 14C33.5 18.9706 37.5294 23 42.5 23Z" fill="#073F54"/> </g> </svg></span></button>
+
+    <!-- disciplinas -->
+    <div class="disc">
+      <span class="t dw" data-in style="inset:22.75% 82.92% 75.39% 7.92%;--d:250">COMUNICACIÓN</span>
+      <span class="t" data-in style="inset:22.75% 80.42% 75.39% 19.1%;--d:300">/</span>
+      <span class="t dw" data-in style="inset:22.75% 74.38% 75.39% 21.39%;--d:350">DISEÑO</span>
+      <span class="t" data-in style="inset:22.75% 71.88% 75.39% 27.64%;--d:400">/</span>
+      <span class="t dw" data-in style="inset:22.75% 60.07% 75.39% 31.32%;--d:450">ACCESIBILIDAD</span>
+      <span class="t" data-in style="inset:22.75% 56.39% 75.39% 43.13%;--d:500">/</span>
+      <span class="t dw dw-on" data-in style="inset:22.75% 47.01% 75.39% 45.63%;--d:550">PROGRAMAR</span>
+    </div>
+
+    <!-- titular -->
+    <h1 class="sr">Portfolio de May</h1>
+    <p class="t portfolio" data-split-in data-split-hover style="inset:39.26% 60.35% 52.64% 12.29%;--d:300">PORTFOLIO</p>
+    <p class="t may" data-in data-hover style="left:39.72%;top:28.03%;--in:in-wipe;--dur:2.4s;--d:450">May</p>
+
+    <!-- links -->
+    <a class="a lnk" href="#/proyectos" data-in style="left:177px;top:761px;width:274px;height:44px;--d:1000">
+      <span class="w arr" style="left:0;top:9.12px;width:28.77px;height:19.77px"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="28.7678" height="19.7678" viewBox="0 0 28.7678 19.7678" fill="none" xmlns="http://www.w3.org/2000/svg"> <path id="u3-Vector" d="M0 9.88388H26M18 0.883883L27 9.88388L18 18.8839" stroke-width="2.5" stroke="#525B87"/> </svg></span>
+      <span class="t lbl" style="left:40px;top:0">mira mis projects</span>
+      <span class="w ul" style="left:39px;top:42.75px;width:52px;height:2.5px;--ulw:234px"><img src="assets/home/underline.svg" alt=""></span>
+    </a>
+    <a class="a lnk" href="#/sobre-mi" data-in style="left:520px;top:761px;width:222px;height:44px;--d:1120">
+      <span class="w arr" style="left:0;top:9.12px;width:27.77px;height:19.77px"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="27.7678" height="19.7678" viewBox="0 0 27.7678 19.7678" fill="none" xmlns="http://www.w3.org/2000/svg"> <path id="u4-Vector" d="M0 9.88388H25M17 0.883883L26 9.88388L17 18.8839" stroke-width="2.5" stroke="#525B87"/> </svg></span>
+      <span class="t lbl" style="left:39px;top:0">más sobre mi</span>
+      <span class="w ul ul-hide" style="left:39px;top:42.75px;width:52px;height:2.5px;--ulw:183px"><img src="assets/home/underline.svg" alt=""></span>
+    </a>
+
+    <a class="a caracol" href="#/menu" aria-label="Abrir menú" data-in style="inset:2.64% 11.44% 91.5% 83.75%;--in:in-pop;--d:300"><span class="w rot" style="inset:-1.42% -1.23% -1.41% -1.23%"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="71.0136" height="61.7551" viewBox="0 0 71.0136 61.7551" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u5-caracol-menu"> <path id="u5-Vector" d="M67.8588 45.8649C78.859 6.36445 48.3585 -4.13418 21.3585 2.86582C-7.64145 11.8658 -1.64145 44.8658 13.3585 54.8658C32.3585 68.8658 56.3585 56.8658 55.3585 35.8658C54.3585 16.8658 33.3585 13.8658 24.3585 25.8658C16.3585 36.8658 24.3585 47.8658 36.3585 45.8658C44.3585 43.8658 45.3585 32.8658 37.3585 29.8658C31.3585 27.8658 29.3585 32.8658 31.3585 36.8658" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> <path id="u5-Vector_2" d="M19.8585 3.86581C22.8585 11.8658 24.3585 21.3658 25.3585 23.3658M40.3585 1.36581C39.3585 10.3658 38.8585 14.8658 36.8585 18.8658M59.8585 9.36581C54.8585 14.3658 50.8585 18.3658 47.8585 20.3658" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> </g> </svg></span></a>
+  </div>
+</section>
+
+
+<!-- ============ 02 · MENÚ "EXPLORÁ" (Figma 282:7) ============ -->
+<section class="screen m-menu" data-route="/menu" data-back="/" data-title="Explorá · May">
+  <div class="stage">
+    <div class="a par" data-in style="inset:-22.17% 55.69% 22.17% -41.32%;--depth:-8;--in:in-fade;--dur:2s"><span class="w" style="inset:0 -0.91% 0 -0.21%"><img src="assets/menu/fondo.svg" alt=""></span></div>
+    <div class="a par breathe forma" data-in style="inset:12.59% 2.82% 15.59% 5.71%;--depth:6;--in:in-scale;--dur:1.6s;--bd:14s"><img src="assets/menu/forma.svg" alt=""></div>
+    <div class="a par" data-in style="inset:18.16% 3.82% 24.32% 5.83%;--depth:-18;--in:in-pop;--d:400"><svg class="esf" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="1301" height="589" viewBox="0 0 1301 589" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u6-03-Esferas"> <path id="u6-Vector" d="M61 122C94.6894 122 122 94.6894 122 61C122 27.3106 94.6894 0 61 0C27.3106 0 0 27.3106 0 61C0 94.6894 27.3106 122 61 122Z" fill="url(#u6-paint0_radial_0_14)"/> <path id="u6-Vector_2" d="M1270 589C1287.12 589 1301 575.121 1301 558C1301 540.879 1287.12 527 1270 527C1252.88 527 1239 540.879 1239 558C1239 575.121 1252.88 589 1270 589Z" fill="url(#u6-paint1_radial_0_14)"/> </g> <defs> <radialGradient id="u6-paint0_radial_0_14" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39.04 30.5) scale(109.8)"> <stop stop-color="#A0F9E7"/> <stop offset="0.5" stop-color="#8BD9EE"/> <stop offset="1" stop-color="#E9B8F4"/> </radialGradient> <radialGradient id="u6-paint1_radial_0_14" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1258.84 542.5) scale(55.8)"> <stop stop-color="#A0F9E7"/> <stop offset="0.5" stop-color="#8BD9EE"/> <stop offset="1" stop-color="#E9B8F4"/> </radialGradient> </defs> </svg></div>
+    <div class="a par" data-in style="inset:81.15% 0 0 0;--depth:10;--in:in-rise;--dur:1.6s;--d:100"><img src="assets/menu/ondas.svg" alt=""></div>
+    <div class="a par" style="inset:31.93% 42.64% 42.38% 3.54%;--depth:4"><span class="w" style="inset:-0.48% -0.16% -0.48% -0.17%"><svg class="draw" data-comet="#7fd8e6" data-comet-r="4" data-comet-dur="9" style="--d:500" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="777.579" height="265.5" viewBox="0 0 777.579 265.5" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u7-05-Lineas-orbitales"> <path id="u7-Vector" d="M1.32745 210.952C44.3348 131.897 232.905 84.8636 408.243 36.8299C608.944 -16.2073 753.405 -16.2073 775.46 79.8601C790.898 154.913 597.917 216.956 389.496 244.976C197.617 270.994 17.8687 280.001 1.32745 210.952Z" stroke-width="2.5" stroke="url(#u7-paint0_linear_0_10)"/> <path id="u7-Vector_2" opacity="0.55" d="M132.327 231.25C262.327 248.25 421.327 222.25 536.327 191.25" stroke-width="4" stroke-linecap="round" stroke="#A999F5"/> <path id="u7-Vector_3" opacity="0.55" d="M179.327 241.25C320.327 251.25 453.327 218.25 545.327 202.25" stroke-width="2" stroke="#C5A5F5"/> </g> <defs> <linearGradient id="u7-paint0_linear_0_10" x1="1.32745" y1="264.25" x2="161.394" y2="-207.431" gradientUnits="userSpaceOnUse"> <stop stop-color="#19D6CF"/> <stop offset="0.48" stop-color="#75ADF7"/> <stop offset="1" stop-color="#AC80F3"/> </linearGradient> </defs> </svg></span></div>
+    <div class="a par" data-in style="inset:19.73% 24.17% 62.11% 44.31%;--depth:-14;--in:in-pop;--d:800"><svg class="twinkle" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="454" height="186" viewBox="0 0 454 186" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u8-06-Estrellas"> <path id="u8-Vector" d="M34 117L42 144L70 151L43 158L35 186L28 158L0 150L27 144L34 117Z" fill="#052E57"/> <path id="u8-Vector_2" opacity="0.85" d="M421 0L428 26L454 33L428 40L421 67L414 40L388 33L414 26L421 0Z" fill="#052E57"/> </g> </svg></div>
+
+    <a class="t logo" href="#/" aria-label="Inicio" data-in style="inset:2.15% 90.69% 90.14% 5%;font-size:62px;color:#052d56;--in:in-fade"><span>M</span><span class="sl">/</span></a>
+
+    <h1 class="t explora" data-in data-hover style="inset:35.35% 57.92% 44.43% 10.07%;--in:in-blur;--dur:1.6s;--d:250">Explorá</h1>
+    <p class="t elige" data-split-in style="inset:60.84% 69.51% 35.94% 12.64%;--d:700">ELIGE UNA SECCIÓN</p>
+
+    <nav class="mnav" aria-label="Secciones">
+      <a class="a row" href="#/" data-in style="left:826px;top:242px;width:516px;height:114px;--in:in-right;--d:300">
+        <span class="t num" style="left:0;top:37px">01</span>
+        <span class="t lab" style="left:76px;top:0">Inicio</span>
+        <span class="t arr" style="left:466px;top:13px">→</span>
+        <span class="w line" style="left:36px;top:112.45px;width:468px;height:1.1px"><img src="assets/menu/line.svg" alt=""></span>
+      </a>
+      <a class="a row" href="#/proyectos" data-in style="left:826px;top:356px;width:516px;height:130px;--in:in-right;--d:400">
+        <span class="t num" style="left:0;top:51px">02</span>
+        <span class="t lab" style="left:76px;top:18px">Proyectos</span>
+        <span class="t arr" style="left:466px;top:32px">→</span>
+        <span class="w line" style="left:36px;top:128.45px;width:468px;height:1.1px"><img src="assets/menu/line.svg" alt=""></span>
+      </a>
+      <a class="a row" href="#/sobre-mi" data-in style="left:826px;top:486px;width:516px;height:130px;--in:in-right;--d:500">
+        <span class="t num" style="left:0;top:52px">03</span>
+        <span class="t lab" style="left:76px;top:19px">Sobre mí</span>
+        <span class="t arr" style="left:466px;top:33px">→</span>
+        <span class="w line" style="left:36px;top:128.45px;width:468px;height:1.1px"><img src="assets/menu/line.svg" alt=""></span>
+      </a>
+      <a class="a row" href="#/contacto" data-in style="left:826px;top:616px;width:516px;height:130px;--in:in-right;--d:600">
+        <span class="t num" style="left:0;top:53px">04</span>
+        <span class="t lab" style="left:76px;top:22px">Contacto</span>
+        <span class="t arr" style="left:466px;top:36px">→</span>
+        <span class="w line" style="left:36px;top:128.45px;width:468px;height:1.1px"><img src="assets/menu/line.svg" alt=""></span>
+      </a>
+    </nav>
+
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="inset:5.76% 5.97% 91.8% 90.28%"><span class="w" style="inset:-6% -2.78%"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="57" height="28" viewBox="0 0 57 28" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u9-toggle"> <path id="u9-Vector" d="M14.5 1.5H42.5C49.6797 1.5 55.5 7.09644 55.5 14C55.5 20.9036 49.6797 26.5 42.5 26.5H14.5C7.3203 26.5 1.5 20.9036 1.5 14C1.5 7.09644 7.3203 1.5 14.5 1.5Z" stroke-width="3" stroke="#073F54"/> <path id="u9-Vector_2" d="M42.5 23C47.4706 23 51.5 18.9706 51.5 14C51.5 9.02944 47.4706 5 42.5 5C37.5294 5 33.5 9.02944 33.5 14C33.5 18.9706 37.5294 23 42.5 23Z" fill="#073F54"/> </g> </svg></span></button>
+    <a class="a caracol" href="#/" data-return aria-label="Cerrar menú" data-in style="left:1207px;top:41px;width:69.31px;height:60.06px;--in:in-pop;--d:300">
+      <span class="w rot" style="inset:0">
+        <span class="w" style="left:-0.85px;top:-0.85px;width:71.01px;height:61.76px"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="71.0136" height="61.7551" viewBox="0 0 71.0136 61.7551" fill="none" xmlns="http://www.w3.org/2000/svg"> <path id="u10-Vector" d="M67.8588 45.8649C78.859 6.36445 48.3585 -4.13418 21.3585 2.86582C-7.64145 11.8658 -1.64145 44.8658 13.3585 54.8658C32.3585 68.8658 56.3585 56.8658 55.3585 35.8658C54.3585 16.8658 33.3585 13.8658 24.3585 25.8658C16.3585 36.8658 24.3585 47.8658 36.3585 45.8658C44.3585 43.8658 45.3585 32.8658 37.3585 29.8658C31.3585 27.8658 29.3585 32.8658 31.3585 36.8658" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> </svg></span>
+        <span class="w" style="left:19.15px;top:-0.85px;width:41.70px;height:23.70px"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="41.7002" height="23.7003" viewBox="0 0 41.7002 23.7003" fill="none" xmlns="http://www.w3.org/2000/svg"> <path id="u11-Vector" d="M0.85023 3.35007C3.85023 11.3501 5.35023 20.8501 6.35023 22.8501M21.3502 0.850075C20.3502 9.85007 19.8502 14.3501 17.8502 18.3501M40.8502 8.85007C35.8502 13.8501 31.8502 17.8501 28.8502 19.8501" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> </svg></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+
+<!-- ============ 03 · SOBRE MÍ (Figma 278:958) ============ -->
+<section class="screen m-sobre" data-route="/sobre-mi" data-title="Sobre mí · May">
+  <div class="stage">
+    <div class="a par" data-in style="inset:-6.93% 0.83% -13.48% -9.86%;--depth:-6;--in:in-fade;--dur:1.8s"><span class="w" style="inset:-1.62% -3.69% -4.7% -3.69%"><img src="assets/sobre/fondo.svg" alt=""></span></div>
+    <div class="a par" data-in style="inset:0 46.18% 76.17% 0;--depth:-10;--in:in-drop;--dur:1.4s"><img src="assets/sobre/ondas-sup.svg" alt=""></div>
+    <div class="a par" data-in style="inset:81.64% 0 0 0;--depth:10;--in:in-rise;--dur:1.5s;--d:100"><img src="assets/sobre/ondas-inf.svg" alt=""></div>
+    <a class="a caracol" href="#/menu" aria-label="Abrir menú" data-in style="inset:2.93% 10.46% 91.21% 84.72%;--in:in-pop;--d:300"><span class="w rot" style="inset:-1.42% -1.23% -1.41% -1.23%"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="71.0136" height="61.7551" viewBox="0 0 71.0136 61.7551" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u12-caracol-menu"> <path id="u12-Vector" d="M67.8588 45.8649C78.859 6.36445 48.3585 -4.13418 21.3585 2.86582C-7.64145 11.8658 -1.64145 44.8658 13.3585 54.8658C32.3585 68.8658 56.3585 56.8658 55.3585 35.8658C54.3585 16.8658 33.3585 13.8658 24.3585 25.8658C16.3585 36.8658 24.3585 47.8658 36.3585 45.8658C44.3585 43.8658 45.3585 32.8658 37.3585 29.8658C31.3585 27.8658 29.3585 32.8658 31.3585 36.8658" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> <path id="u12-Vector_2" d="M19.8585 3.86581C22.8585 11.8658 24.3585 21.3658 25.3585 23.3658M40.3585 1.36581C39.3585 10.3658 38.8585 14.8658 36.8585 18.8658M59.8585 9.36581C54.8585 14.3658 50.8585 18.3658 47.8585 20.3658" stroke-width="1.7" stroke-linecap="round" stroke="#073D5A"/> </g> </svg></span></a>
+
+    <!-- título -->
+    <div class="a" style="inset:27.93% 47.28% 47.44% 2.31%"><span class="w" style="inset:-0.4% -0.14%"><svg class="draw" data-comet="#8b67c8" data-comet-r="4" data-comet-dur="10" style="--d:200;--draw:2.8s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="727.903" height="254.274" viewBox="0 0 727.903 254.274" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u13-ornamento-titulo"> <path id="u13-Vector" d="M83.7504 64.0128C6.08419 98.9063 -33.0371 216.739 39.0011 246.005C129.049 280.898 266.372 182.971 390.187 100.803C494.868 33.2671 624.311 -35.3943 692.973 23.1368C750.378 71.5374 732.791 142.496 656.25 174.013" stroke-width="2.02607" stroke="url(#u13-paint0_linear_0_18)"/> <path id="u13-Vector_2" opacity="0.35" d="M426.92 55.1103C488.912 21.9007 571.936 -4.66694 632.82 4.18894" stroke-width="1.99257" stroke="url(#u13-paint1_linear_0_18)"/> </g> <defs> <linearGradient id="u13-paint0_linear_0_18" x1="0.750361" y1="1.01278" x2="710.75" y2="1.01278" gradientUnits="userSpaceOnUse"> <stop stop-color="#14D2C8"/> <stop offset="0.55" stop-color="#6AA7F5"/> <stop offset="1" stop-color="#B48CFF"/> </linearGradient> <linearGradient id="u13-paint1_linear_0_18" x1="426.92" y1="2.46747" x2="632.82" y2="2.46747" gradientUnits="userSpaceOnUse"> <stop stop-color="#14D2C8"/> <stop offset="0.55" stop-color="#6AA7F5"/> <stop offset="1" stop-color="#B48CFF"/> </linearGradient> </defs> </svg></span></div>
+    <p class="t kicker" data-split-in style="inset:31.64% 79.1% 63.87% 8.47%;--d:300">SOBRE MÍ</p>
+    <h1 class="t conoceme" data-in data-hover style="inset:33.01% 52.43% 46.78% 6.32%;--in:in-wipe;--dur:1.8s;--d:400">Conoceme</h1>
+    <div class="a subr" data-in style="top:50%;right:57.01%;bottom:47.74%;left:13.47%;--in:in-wipe;--d:1300"><span class="w" style="inset:-25.94% -1.41%"><img src="assets/sobre/subrayado1.svg" alt=""></span></div>
+    <div class="a subr" data-in style="inset:51.22% 57.92% 46.76% 16.18%;--in:in-wipe;--d:1500"><span class="w" style="inset:-12.14% -0.67%"><img src="assets/sobre/subrayado2.svg" alt=""></span></div>
+    <div class="a spin" data-in style="inset:30.57% 70.21% 62.79% 25.07%;--in:in-pop;--d:900;--spd:18s"><img src="assets/sobre/destello.svg" alt=""></div>
+
+    <!-- texto derecha -->
+    <p class="t intro" data-in style="inset:29.49% 19.93% 66.99% 55%;--d:500">Soy Mayte, estudiante de</p>
+    <span class="a pill" data-in data-hover style="left:1165px;top:292px;width:176px;height:51px;--in:in-pop;--d:800">
+      <img src="assets/sobre/pill.svg" alt="">
+      <span class="t" style="left:28px;top:7px">5to año.</span>
+    </span>
+    <div class="para">
+      <p class="t" data-in style="inset:35.55% 13.82% 61.23% 55.07%;--d:650">Me apasiona contar historias, crear</p>
+      <p class="t" data-in style="inset:39.16% 7.78% 57.62% 55.07%;--d:730">experiencias digitales y diseñar proyectos</p>
+      <p class="t" data-in style="inset:42.77% 6.04% 54% 55.07%;--d:810">que conecten personas, ideas y emociones,</p>
+      <p class="t" data-in style="inset:46.39% 10.28% 50.39% 55.07%;--d:890">combinando creatividad, comunicación</p>
+      <p class="t" data-in style="top:50%;right:33.54%;bottom:46.78%;left:55.07%;--d:970">y tecnología.</p>
+    </div>
+
+    <!-- intereses -->
+    <div class="a" style="inset:67.93% -2.22% 21.19% -0.21%"><span class="w" style="inset:-0.76% 0"><svg class="draw" data-comet="#3ad0d6" data-comet-r="4" data-comet-dur="12" data-comet-path="1" style="--d:700;--draw:3s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="1476.18" height="113.085" viewBox="0 0 1476.18 113.085" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u14-intereses"> <path id="u14-Vector" d="M0.714476 96.6303C43.3085 30.539 180.556 4.57451 252.729 57.6836C315.437 104.892 387.611 133.217 478.714 93.0897" stroke-width="1.7" stroke="url(#u14-paint0_linear_0_7)"/> <path id="u14-Vector_2" d="M477.714 93.3921C549.167 22.1431 677.091 -10.0339 757.764 45.1266C830.369 96.8396 854.475 123.307 943.214 84.2352" stroke-width="1.7" stroke="url(#u14-paint1_linear_0_7)"/> <path id="u14-Vector_3" d="M943.214 84.7356C1025.64 0.440163 1154.25 -25.0344 1259.05 29.9918C1365.03 87.3596 1440.39 96.7257 1475.71 73.3103" stroke-width="1.7" stroke="url(#u14-paint2_linear_0_7)"/> </g> <defs> <linearGradient id="u14-paint0_linear_0_7" x1="0.714476" y1="29.2352" x2="478.714" y2="29.2352" gradientUnits="userSpaceOnUse"> <stop stop-color="#14D2C8"/> <stop offset="0.55" stop-color="#6AA7F5"/> <stop offset="1" stop-color="#B48CFF"/> </linearGradient> <linearGradient id="u14-paint1_linear_0_7" x1="477.714" y1="17.2352" x2="991.714" y2="17.2352" gradientUnits="userSpaceOnUse"> <stop stop-color="#14D2C8"/> <stop offset="0.55" stop-color="#6AA7F5"/> <stop offset="1" stop-color="#B48CFF"/> </linearGradient> <linearGradient id="u14-paint2_linear_0_7" x1="951.714" y1="0.23531" x2="1475.71" y2="0.23531" gradientUnits="userSpaceOnUse"> <stop stop-color="#14D2C8"/> <stop offset="0.55" stop-color="#6AA7F5"/> <stop offset="1" stop-color="#B48CFF"/> </linearGradient> </defs> </svg></span></div>
+    <div class="a" data-in style="inset:74.61% 33.82% 22.07% 31.87%;--in:in-pop;--d:1600"><svg class="twinkle" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="494" height="34" viewBox="0 0 494 34" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u15-destellos-inferiores"> <path id="u15-Vector" d="M16 2L20 14L32 18L20 22L16 34L12 22L0 18L12 14L16 2Z" fill="#073E5B"/> <path id="u15-Vector_2" d="M478 0L482 12L494 16L482 20L478 32L474 20L462 16L474 12L478 0Z" fill="#073E5B"/> </g> </svg></div>
+
+    <div class="a chip chip-pluma" data-in data-hover style="left:56px;top:623px;width:276px;height:74px;--d:1100">
+      <span class="w ic" style="left:-1.25px;top:-1.25px;width:70.5px;height:76.5px"><svg class="draw" style="--d:1200;--draw:1.6s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="70.5001" height="76.5" viewBox="0 0 70.5001 76.5" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u16-icono-pluma"> <path id="u16-Vector" d="M1.25006 75.25L14.2501 33.25L53.2501 1.25L69.2501 16.25L37.2501 56.25L1.25006 75.25Z" stroke-width="2.5" stroke-linejoin="round" stroke="#073D5B"/> <path id="u16-Vector_2" d="M9.25006 65.25L31.2501 39.25" stroke-width="2.5" stroke-linejoin="round" stroke="#073D5B"/> <path id="u16-Vector_3" d="M38.2501 36.25C38.2501 38.4591 36.4592 40.25 34.2501 40.25C32.0409 40.25 30.2501 38.4591 30.2501 36.25C30.2501 34.0409 32.0409 32.25 34.2501 32.25C36.4592 32.25 38.2501 34.0409 38.2501 36.25Z" stroke-width="2.5" stroke-linejoin="round" stroke="#073D5B"/> </g> </svg></span>
+      <span class="t ml" style="left:89px;top:2px"><span>Diseño</span><span>de Contenidos</span></span>
+    </div>
+    <div class="a chip chip-capas" data-in data-hover style="left:520px;top:813px;width:286px;height:69px;--d:1250">
+      <span class="w ic" style="left:-1.25px;top:-1.25px;width:74.5px;height:71.5px"><svg class="draw" style="--d:1350;--draw:1.6s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="74.5" height="71.5" viewBox="0 0 74.5 71.5" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u17-icono-capas"> <path id="u17-Vector" d="M1.25 20.25L37.25 1.25L73.25 20.25L37.25 39.25L1.25 20.25Z" stroke-width="2.5" stroke-linejoin="round" stroke="#073D5B"/> <path id="u17-Vector_2" d="M1.25 36.25L37.25 55.25L73.25 36.25M1.25 51.25L37.25 70.25L73.25 51.25" stroke-width="2.5" stroke-linejoin="round" stroke="#073D5B"/> </g> </svg></span>
+      <span class="t ml" style="left:86px;top:3px"><span>Comunicación</span><span>y Programación</span></span>
+    </div>
+    <div class="a chip chip-estrella" data-in data-hover style="left:974px;top:604px;width:267px;height:72px;--d:1400">
+      <span class="w ic" style="left:-0.24px;top:-0.22px;width:76.47px;height:72.45px"><svg class="draw" style="--d:1500;--draw:1.6s" aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="76.4721" height="72.4474" viewBox="0 0 76.4721 72.4474" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u18-icono-estrella"> <path id="u18-Vector" d="M38.2361 0.219738C43.2361 28.2197 50.2361 31.2197 76.2361 36.2197C50.2361 41.2197 43.2361 45.2197 38.2361 72.2197C33.2361 45.2197 26.2361 41.2197 0.236059 36.2197C26.2361 31.2197 33.2361 28.2197 38.2361 0.219738Z" stroke-width="2.5" stroke="#073D5B"/> </g> </svg></span>
+      <span class="t ml" style="left:90px;top:6px"><span>Experiencias</span><span>con Propósito</span></span>
+    </div>
+
+    <a class="t logo" href="#/" aria-label="Inicio" data-in style="inset:2.73% 91.53% 90.63% 4.79%;font-size:53px;color:#073f54;--in:in-fade"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="inset:4.69% 4.24% 92.87% 92.01%"><span class="w" style="inset:-6% -2.78%"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" overflow="visible" width="57" height="28" viewBox="0 0 57 28" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="u19-toggle"> <path id="u19-Vector" d="M14.5 1.5H42.5C49.6797 1.5 55.5 7.09644 55.5 14C55.5 20.9036 49.6797 26.5 42.5 26.5H14.5C7.3203 26.5 1.5 20.9036 1.5 14C1.5 7.09644 7.3203 1.5 14.5 1.5Z" stroke-width="3" stroke="#073F54"/> <path id="u19-Vector_2" d="M42.5 23C47.4706 23 51.5 18.9706 51.5 14C51.5 9.02944 47.4706 5 42.5 5C37.5294 5 33.5 9.02944 33.5 14C33.5 18.9706 37.5294 23 42.5 23Z" fill="#073F54"/> </g> </svg></span></button>
+  </div>
+</section>
+
+
+<!-- ============ Proyectos · May (Figma 287:121) ============ -->
+<section class="screen m-proy" data-route="/proyectos" data-title="Proyectos · May" data-back="/">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/proyectos/fondo-287-122.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:769px;width:1440px;height:255px;--in:in-rise;--d:100;--dur:1.5s;--depth:10"><img src="assets/proyectos/onda-inferior-287-129.svg" alt=""></div>
+    <div class="a par breathe" data-in style="left:37.28px;top:245.73px;width:569px;height:547px;--in:in-scale;--d:150;--dur:1.6s;--depth:6"><img src="assets/proyectos/placa-organica-287-140.svg" alt=""></div>
+    <div class="a par float hue sculpt" data-in data-hover style="left:51.73px;top:323.89px;width:527px;height:437px;--in:in-blur;--d:350;--dur:1.8s;--depth:-12;--fd:6s"><img src="assets/proyectos/escultura-iridiscente-287-143.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:294px;width:542px;height:671px;--in:in-pop;--d:700;--depth:-18"><img src="assets/proyectos/detalles-287-151.svg" alt=""></div>
+    <a class="a row" data-in href="#/proyectos/neurolearning" aria-label="Ver proyecto Neurolearning" style="left:632px;top:202.81px;width:732px;height:139px;--in:in-right;--d:300">
+      <span class="t num" style="left:0px;top:51.19px;font:400 23px/normal 'Inter',sans-serif;color:#103f69">01</span>
+      <span class="a sph" style="left:55.37px;top:0px;width:140px;height:139px"><img src="assets/proyectos/vector-287-159.svg" alt=""></span>
+      <span class="t ttl" style="left:219px;top:7.19px;font:700 35px/normal 'Kodchasan',sans-serif;color:#103f69">NEUROLEARNING</span>
+      <span class="t dsc" style="left:220px;top:55.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">Plataforma de aprendizaje para</span>
+      <span class="t dsc" style="left:220px;top:81.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">niños neurodivergentes de entre</span>
+      <span class="t dsc" style="left:220px;top:107.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">5 y 9 años.</span>
+      <span class="a btn-c" style="left:678px;top:49.19px;width:54px;height:54px"><svg aria-hidden="true" focusable="false" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M53 27C53 41.3594 41.3594 53 27 53C12.6406 53 1 41.3594 1 27C1 12.6406 12.6406 1 27 1C41.3594 1 53 12.6406 53 27Z" stroke-width="2" stroke="#7F9FF6"/> </svg></span>
+      <span class="a btn-a" style="left:693.75px;top:65.94px;width:23px;height:21px"><svg aria-hidden="true" focusable="false" width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1.25 10.25H21.25M12.25 19.25L21.25 10.25L12.25 1.25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B4674"/> </svg></span>
+    </a>
+    <div class="a" data-in style="left:689px;top:366.25px;width:677px;height:2px;--in:in-wipe;--d:900"><img src="assets/proyectos/vector-287-170.svg" alt=""></div>
+    <a class="a row" data-in href="#/proyectos/kronos" aria-label="Ver proyecto Kronos" style="left:632px;top:391.81px;width:732px;height:139px;--in:in-right;--d:420">
+      <span class="t num" style="left:0px;top:51.19px;font:400 23px/normal 'Inter',sans-serif;color:#103f69">02</span>
+      <span class="a sph" style="left:55.37px;top:0px;width:140px;height:139px"><img src="assets/proyectos/vector-287-173.svg" alt=""></span>
+      <span class="t ttl" style="left:219px;top:7.19px;font:700 35px/normal 'Kodchasan',sans-serif;color:#103f69">KRONOS</span>
+      <span class="t dsc" style="left:220px;top:55.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">Herramienta para organizar</span>
+      <span class="t dsc" style="left:220px;top:81.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">y gestionar proyectos.</span>
+      <span class="a btn-c" style="left:678px;top:49.19px;width:54px;height:54px"><svg aria-hidden="true" focusable="false" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M53 27C53 41.3594 41.3594 53 27 53C12.6406 53 1 41.3594 1 27C1 12.6406 12.6406 1 27 1C41.3594 1 53 12.6406 53 27Z" stroke-width="2" stroke="#7F9FF6"/> </svg></span>
+      <span class="a btn-a" style="left:693.75px;top:65.94px;width:23px;height:21px"><svg aria-hidden="true" focusable="false" width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1.25 10.25H21.25M12.25 19.25L21.25 10.25L12.25 1.25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B4674"/> </svg></span>
+    </a>
+    <div class="a" data-in style="left:689px;top:555.25px;width:677px;height:2px;--in:in-wipe;--d:1000"><img src="assets/proyectos/vector-287-180.svg" alt=""></div>
+    <a class="a row" data-in href="#/proyectos/speak-up" aria-label="Ver proyecto Speak Up" style="left:632px;top:580.81px;width:732px;height:139px;--in:in-right;--d:540">
+      <span class="t num" style="left:0px;top:51.19px;font:400 23px/normal 'Inter',sans-serif;color:#103f69">03</span>
+      <span class="a sph" style="left:55.37px;top:0px;width:140px;height:139px"><img src="assets/proyectos/vector-287-183.svg" alt=""></span>
+      <span class="t ttl" style="left:219px;top:7.19px;font:700 35px/normal 'Kodchasan',sans-serif;color:#103f69">SPEAK UP</span>
+      <span class="t dsc" style="left:220px;top:55.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">Aplicación de comunicación aumentativa</span>
+      <span class="t dsc" style="left:220px;top:81.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">y alternativa, diseñada para facilitar</span>
+      <span class="t dsc" style="left:220px;top:107.19px;font:400 21px/normal 'Inter',sans-serif;color:#103f69">la expresión y la inclusión.</span>
+      <span class="a btn-c" style="left:678px;top:49.19px;width:54px;height:54px"><svg aria-hidden="true" focusable="false" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M53 27C53 41.3594 41.3594 53 27 53C12.6406 53 1 41.3594 1 27C1 12.6406 12.6406 1 27 1C41.3594 1 53 12.6406 53 27Z" stroke-width="2" stroke="#7F9FF6"/> </svg></span>
+      <span class="a btn-a" style="left:693.75px;top:65.94px;width:23px;height:21px"><svg aria-hidden="true" focusable="false" width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1.25 10.25H21.25M12.25 19.25L21.25 10.25L12.25 1.25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0B4674"/> </svg></span>
+    </a>
+    <div class="a par" data-in style="left:0px;top:0px;width:775px;height:244px;--in:in-drop;--d:0;--dur:1.4s;--depth:-10"><img src="assets/proyectos/ondas-superiores-287-213.svg" alt=""></div>
+    <a class="a caracol" data-in href="#/menu" aria-label="Abrir menú" style="left:1219.15px;top:29.15px;width:72px;height:62px;--in:in-pop;--d:300"><span class="w rot" style="inset:0"><img src="assets/proyectos/caracol-menu-287-216.svg" alt=""></span></a>
+    <a class="t logo" data-in href="#/" aria-label="Inicio" style="left:69px;top:28px;font:400 53px/normal 'Iosevka Charon Mono',monospace;color:#073f54;--in:in-fade;--d:0"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1323.5px;top:46.5px;width:57px;height:28px"><svg aria-hidden="true" focusable="false" width="57" height="28" viewBox="0 0 57 28" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M14.5 1.5H42.5C49.6797 1.5 55.5 7.09644 55.5 14C55.5 20.9036 49.6797 26.5 42.5 26.5H14.5C7.3203 26.5 1.5 20.9036 1.5 14C1.5 7.09644 7.3203 1.5 14.5 1.5Z" stroke-width="3" stroke="#073F54"/> <path d="M42.5 23C47.4706 23 51.5 18.9706 51.5 14C51.5 9.02944 47.4706 5 42.5 5C37.5294 5 33.5 9.02944 33.5 14C33.5 18.9706 37.5294 23 42.5 23Z" fill="#073F54"/> </svg></button>
+    
+  </div>
+</section>
+
+
+<!-- ============ Neurolearning · May (Figma 288:224) ============ -->
+<section class="screen m-proj m-neuro" data-route="/proyectos/neurolearning" data-title="Neurolearning · May" data-back="/proyectos" data-next="/proyectos/kronos">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/neuro/fondo-288-225.svg" alt=""></div>
+    <div class="a shot" data-in data-zoom="assets/neuro/logo-original-zoom-288-236.webp" data-tilt="8" aria-label="Neurolearning — pantalla de inicio" style="left:82px;top:189px;width:520px;height:290px;--in:in-left;--d:200"><img class="photo" src="assets/neuro/logo-original-288-236.webp" alt="Neurolearning — pantalla de inicio" width="520" height="290" loading="lazy" decoding="async"></div>
+    <p class="t ttl" data-in style="left:90px;top:485px;font:700 30px/normal 'Kodchasan',sans-serif;color:#06445a;--in:in-up;--d:400">Una forma diferente de aprender.</p>
+    <p class="t" data-in style="left:92px;top:534px;font:400 25px/normal 'Inter',sans-serif;color:#06445a;--in:in-up;--d:480">Una plataforma para niños neurodivergentes</p>
+    <p class="t" data-in style="left:92px;top:566px;font:400 25px/normal 'Inter',sans-serif;color:#06445a;--in:in-up;--d:540">de entre 5 y 9 años.</p>
+    <div class="a" data-in style="left:92px;top:616.5px;width:463px;height:3px;--in:in-wipe;--d:700"><img src="assets/neuro/vector-288-242.svg" alt=""></div>
+    <div class="a shot" data-in data-zoom="assets/neuro/fotografia-original-equi-zoom-288-247.webp" data-tilt="5" aria-label="El equipo de Neurolearning presentando el proyecto" style="left:686.46px;top:138.37px;width:712.5px;height:587.5px;--in:in-right;--d:250"><img class="photo" src="assets/neuro/fotografia-original-equi-288-247.webp" alt="El equipo de Neurolearning presentando el proyecto" width="712.5" height="587.5" loading="lazy" decoding="async"></div>
+    <div class="a shot" data-in data-zoom="assets/neuro/fotografia-original-disp-zoom-288-253.webp" data-tilt="6" aria-label="Neurolearning funcionando con su control físico" style="left:568.5px;top:564.5px;width:611.5px;height:374.5px;--in:in-up;--d:450"><img class="photo" src="assets/neuro/fotografia-original-disp-288-253.webp" alt="Neurolearning funcionando con su control físico" width="611.5" height="374.5" loading="lazy" decoding="async"></div>
+    <div class="a" data-in style="left:446.2px;top:156px;width:946px;height:800px;--in:in-fade;--d:900"><img src="assets/neuro/decoracion-editable-288-259.svg" alt=""></div>
+    <a class="a caracol" data-in href="#/menu" aria-label="Abrir menú" style="left:1221.15px;top:22.15px;width:72px;height:62px;--in:in-pop;--d:300">
+      <span class="w rot" style="inset:0">
+      <span class="a" style="left:0px;top:0px;width:72px;height:62px"><img src="assets/neuro/vector-288-264.svg" alt=""></span>
+      <span class="a" style="left:19.01px;top:0.52px;width:42px;height:24px"><img src="assets/neuro/vector-288-265.svg" alt=""></span>
+      </span>
+    </a>
+    <a class="t logo" data-in href="#/" aria-label="Inicio" style="left:71px;top:21px;font:400 53px/normal 'Iosevka Charon Mono',monospace;color:#073f54;--in:in-fade;--d:0"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1325.5px;top:39.5px;width:57px;height:28px">
+      <span class="a" style="left:0px;top:0px;width:57px;height:28px"><img src="assets/neuro/vector-288-267.svg" alt=""></span>
+      <span class="a knob" style="left:33.5px;top:5px;width:18px;height:18px"><img src="assets/neuro/vector-288-268.svg" alt=""></span>
+    </button>
+    <p class="t dato" data-in style="left:90px;top:649px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:800">TIPO</p>
+    <p class="t dato" data-in style="left:223px;top:649px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:860">Plataforma educativa</p>
+    <p class="t dato" data-in style="left:90px;top:709px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:920">EQUIPO</p>
+    <p class="t dato" data-in style="left:220px;top:697px;width:319px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;white-space:pre-wrap;--in:in-up;--d:980">Julieta Weber, Isabella Pesoba
+y Micaela Bodner.</p>
+    <p class="t dato" data-in style="left:90px;top:769px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:1040">AÑO</p>
+    <p class="t dato" data-in style="left:223px;top:769px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:1100">2024</p>
+    <a class="a navbtn" data-in href="#/proyectos/kronos" aria-label="Proyecto siguiente: Kronos" style="left:1354.63px;top:920px;width:50px;height:50px;--in:in-pop;--d:1000"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M49 25C49 38.2548 38.2548 49 25 49C11.7452 49 1 38.2548 1 25C1 11.7452 11.7452 1 25 1C38.2548 1 49 11.7452 49 25Z" stroke-width="2" stroke="#073C56"/> </svg></a>
+    <p class="t pager" data-in style="left:1263px;top:935px;font:400 23px/normal 'Inter',sans-serif;color:#073c56;--in:in-fade;--d:1000">01 / 03</p>
+    
+  </div>
+</section>
+
+
+<!-- ============ Kronos · May (Figma 290:270) ============ -->
+<section class="screen m-proj m-kronos" data-route="/proyectos/kronos" data-title="Kronos · May" data-back="/proyectos" data-prev="/proyectos/neurolearning" data-next="/proyectos/speak-up">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/kronos/fondo-290-271.svg" alt=""></div>
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/kronos/fondo-291-458.svg" alt=""></div>
+    <span class="a kicon" data-in data-hover style="left:79px;top:207px;width:93px;height:92px;--in:in-pop;--d:300">
+      <span class="a" style="left:0px;top:0px;width:93px;height:92px"><img src="assets/kronos/vector-290-285.svg" alt=""></span>
+      <span class="a" style="left:30px;top:22px;width:47px;height:48px"><img src="assets/kronos/group-290-286.svg" alt=""></span>
+      <span class="a" style="left:14px;top:22px;width:8px;height:48px"><img src="assets/kronos/group-290-288.svg" alt=""></span>
+    </span>
+    <p class="t ktitle" data-in style="left:192px;top:180px;font:400 104px/normal 'Inter',sans-serif;color:#063c55;--in:in-up;--d:350">Kronos</p>
+    <div class="a" data-in style="left:79px;top:349px;width:7px;height:146px;--in:in-wipe-up;--d:500"><img src="assets/kronos/vector-290-293.svg" alt=""></div>
+    <p class="t ksub" data-in style="left:97px;top:359px;font:400 31px/normal 'Kodchasan',sans-serif;color:#063c55;--in:in-up;--d:550">Una herramienta para</p>
+    <p class="t ksub" data-in style="left:97px;top:400px;font:400 31px/normal 'Kodchasan',sans-serif;color:#063c55;--in:in-up;--d:620">organizar proyectos,</p>
+    <p class="t ksub" data-in style="left:97px;top:441px;font:400 31px/normal 'Kodchasan',sans-serif;color:#063c55;--in:in-up;--d:690">tareas y tiempos en equipo.</p>
+    <p class="t dato" data-in style="left:79px;top:552px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:800">TIPO</p>
+    <p class="t dato" data-in style="left:212px;top:552px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:860">Gestión de proyectos</p>
+    <p class="t dato" data-in style="left:79px;top:612px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:920">EQUIPO</p>
+    <p class="t dato" data-in style="left:212px;top:598px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;white-space:pre;--in:in-up;--d:980">Julieta Weber, Sofia Shnidman, 
+Matias Fogolini y Julian Mirkin.</p>
+    <p class="t dato" data-in style="left:79px;top:672px;font:700 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:1040">AÑO</p>
+    <p class="t dato" data-in style="left:212px;top:672px;font:400 22px/normal 'Inter',sans-serif;color:#073c56;--in:in-up;--d:1100">2025</p>
+    <div class="a" style="left:64.1px;top:422.74px;width:608px;height:333px"><svg class="draw" style="--d:600" aria-hidden="true" focusable="false" width="608" height="333" viewBox="0 0 608 333" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M432.4 115.759C485.4 6.75925 548.4 -14.2407 606.4 9.75926" stroke-width="1.7" stroke-linecap="round" stroke="#84AC9D"/> <path d="M0.900146 299.169C86.9001 350.169 242.9 336.169 318.9 291.169" stroke-width="1.8" stroke-linecap="round" stroke="#A1BA8E"/> </svg></div>
+    <div class="a shot" data-in data-zoom="assets/kronos/captura-lista-de-tareas-zoom-290-307.webp" data-tilt="5" aria-label="Kronos — lista de tareas" style="left:663px;top:116px;width:712px;height:444px;--in:in-right;--d:250"><img class="photo" src="assets/kronos/captura-lista-de-tareas-290-307.webp" alt="Kronos — lista de tareas" width="712" height="444" loading="lazy" decoding="async"></div>
+    <div class="a shot" data-in data-zoom="assets/kronos/captura-inicio-zoom-290-314.webp" data-tilt="7" aria-label="Kronos — página de inicio" style="left:594px;top:569px;width:387px;height:330px;--in:in-up;--d:420"><img class="photo" src="assets/kronos/captura-inicio-290-314.webp" alt="Kronos — página de inicio" width="387" height="330" loading="lazy" decoding="async"></div>
+    <div class="a shot" data-in data-zoom="assets/kronos/captura-calendario-zoom-290-321.webp" data-tilt="7" aria-label="Kronos — calendario" style="left:981px;top:568px;width:417px;height:322px;--in:in-up;--d:520"><img class="photo" src="assets/kronos/captura-calendario-290-321.webp" alt="Kronos — calendario" width="417" height="322" loading="lazy" decoding="async"></div>
+    <div class="a spin" data-in style="left:537px;top:163px;width:44px;height:44px;--in:in-pop;--d:900;--spd:14s"><img src="assets/kronos/vector-290-329.svg" alt=""></div>
+    <div class="a spin" data-in style="left:423px;top:851px;width:44px;height:44px;--in:in-pop;--d:1000;--spd:18s"><img src="assets/kronos/vector-290-330.svg" alt=""></div>
+    <a class="a nextlink" data-in href="#/proyectos/speak-up" aria-label="Proyecto siguiente: Speak Up" style="left:1260px;top:933px;width:151px;height:50px;--in:in-fade;--d:1000">
+      <span class="t pager" style="left:0px;top:14px;font:400 23px/normal 'Inter',sans-serif;color:#073c56">02 / 03</span>
+      <span class="a navbtn-c" style="left:101px;top:0px;width:50px;height:50px"><svg aria-hidden="true" focusable="false" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M49 25C49 38.2548 38.2548 49 25 49C11.7452 49 1 38.2548 1 25C1 11.7452 11.7452 1 25 1C38.2548 1 49 11.7452 49 25Z" stroke-width="2" stroke="#073C56"/> </svg></span>
+      <span class="a pager-v" style="left:0.12px;top:13.75px;width:140px;height:27px"><svg aria-hidden="true" focusable="false" width="140" height="27" viewBox="0 0 140 27" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M113.878 11.25H136.878M126.878 1.25L137.878 11.25L126.878 21.25M7.06534 22.4787C5.83475 22.4787 4.78657 22.1438 3.92081 21.4741C3.05504 20.7989 2.39346 19.8215 1.93607 18.5419C1.47869 17.2569 1.25 15.705 1.25 13.8864C1.25 12.0786 1.47869 10.5349 1.93607 9.25533C2.3989 7.97029 3.06321 6.99017 3.92898 6.31498C4.80019 5.63435 5.84564 5.29403 7.06534 5.29403C8.28504 5.29403 9.32777 5.63435 10.1935 6.31498C11.0647 6.99017 11.729 7.97029 12.1864 9.25533C12.6493 10.5349 12.8807 12.0786 12.8807 13.8864C12.8807 15.705 12.652 17.2569 12.1946 18.5419C11.7372 19.8215 11.0756 20.7989 10.2099 21.4741C9.3441 22.1438 8.29593 22.4787 7.06534 22.4787ZM7.06534 20.6818C8.28504 20.6818 9.23248 20.0938 9.90767 18.9176C10.5829 17.7415 10.9205 16.0644 10.9205 13.8864C10.9205 12.438 10.7653 11.2047 10.4549 10.1864C10.15 9.1682 9.70892 8.39228 9.13174 7.85866C8.56001 7.32505 7.87121 7.05824 7.06534 7.05824C5.85653 7.05824 4.91181 7.65447 4.23118 8.84695C3.55054 10.034 3.21023 11.7138 3.21023 13.8864C3.21023 15.3348 3.36269 16.5653 3.66761 17.5781C3.97253 18.5909 4.41086 19.3614 4.9826 19.8896C5.55978 20.4177 6.25402 20.6818 7.06534 20.6818ZM15.9844 22.25V20.7798L21.5057 14.7358C22.1536 14.0279 22.6873 13.4126 23.1065 12.8899C23.5258 12.3617 23.8362 11.8662 24.0376 11.4034C24.2446 10.9351 24.348 10.4451 24.348 9.93324C24.348 9.34517 24.2064 8.83606 23.9233 8.40589C23.6456 7.97573 23.2644 7.64358 22.7798 7.40945C22.2952 7.17531 21.7507 7.05824 21.1463 7.05824C20.5038 7.05824 19.9429 7.19164 19.4638 7.45845C18.9901 7.71981 18.6225 8.08736 18.3611 8.56108C18.1052 9.0348 17.9773 9.5902 17.9773 10.2273H16.0497C16.0497 9.24716 16.2757 8.38684 16.7276 7.64631C17.1796 6.90578 17.7949 6.3286 18.5735 5.91477C19.3576 5.50095 20.237 5.29403 21.2116 5.29403C22.1918 5.29403 23.0602 5.50095 23.8171 5.91477C24.574 6.3286 25.1675 6.88672 25.5977 7.58913C26.0278 8.29155 26.2429 9.07292 26.2429 9.93324C26.2429 10.5485 26.1313 11.1502 25.908 11.7383C25.6902 12.3209 25.3091 12.9716 24.7646 13.6903C24.2255 14.4036 23.4768 15.2749 22.5185 16.304L18.7614 20.3224V20.4531H26.5369V22.25H15.9844ZM42.3249 4.73864L36.9343 24.7656H35.1701L40.5607 4.73864H42.3249ZM56.5019 22.4787C55.2713 22.4787 54.2231 22.1438 53.3573 21.4741C52.4916 20.7989 51.83 19.8215 51.3726 18.5419C50.9152 17.2569 50.6865 15.705 50.6865 13.8864C50.6865 12.0786 50.9152 10.5349 51.3726 9.25533C51.8354 7.97029 52.4997 6.99017 53.3655 6.31498C54.2367 5.63435 55.2822 5.29403 56.5019 5.29403C57.7216 5.29403 58.7643 5.63435 59.6301 6.31498C60.5013 6.99017 61.1656 7.97029 61.623 9.25533C62.0858 10.5349 62.3172 12.0786 62.3172 13.8864C62.3172 15.705 62.0885 17.2569 61.6311 18.5419C61.1737 19.8215 60.5122 20.7989 59.6464 21.4741C58.7806 22.1438 57.7324 22.4787 56.5019 22.4787ZM56.5019 20.6818C57.7216 20.6818 58.669 20.0938 59.3442 18.9176C60.0194 17.7415 60.357 16.0644 60.357 13.8864C60.357 12.438 60.2018 11.2047 59.8914 10.1864C59.5865 9.1682 59.1454 8.39228 58.5683 7.85866C57.9965 7.32505 57.3077 7.05824 56.5019 7.05824C55.2931 7.05824 54.3483 7.65447 53.6677 8.84695C52.9871 10.034 52.6467 11.7138 52.6467 13.8864C52.6467 15.3348 52.7992 16.5653 53.1041 17.5781C53.4091 18.5909 53.8474 19.3614 54.4191 19.8896C54.9963 20.4177 55.6905 20.6818 56.5019 20.6818ZM71.0729 22.4787C69.9948 22.4787 69.0337 22.2936 68.1897 21.9233C67.3512 21.553 66.6842 21.0385 66.1887 20.3796C65.6986 19.7153 65.4318 18.9448 65.3882 18.0682H67.4465C67.49 18.6072 67.6752 19.0728 68.0019 19.4648C68.3286 19.8514 68.756 20.1509 69.2842 20.3633C69.8124 20.5756 70.3977 20.6818 71.0402 20.6818C71.759 20.6818 72.396 20.5566 72.9514 20.3061C73.5068 20.0556 73.9424 19.7071 74.2583 19.2607C74.5741 18.8142 74.732 18.2969 74.732 17.7088C74.732 17.0935 74.5795 16.5517 74.2746 16.0835C73.9697 15.6097 73.5232 15.2395 72.9351 14.9727C72.347 14.7058 71.6283 14.5724 70.7789 14.5724H69.4394V12.7756H70.7789C71.4432 12.7756 72.0258 12.6558 72.5267 12.4162C73.0331 12.1766 73.4279 11.839 73.711 11.4034C73.9996 10.9678 74.1439 10.456 74.1439 9.8679C74.1439 9.30161 74.0187 8.80883 73.7682 8.38956C73.5177 7.97029 73.1638 7.64358 72.7064 7.40945C72.2545 7.17531 71.7209 7.05824 71.1056 7.05824C70.5284 7.05824 69.9839 7.16442 69.472 7.37678C68.9656 7.58369 68.5518 7.88589 68.2306 8.28338C67.9093 8.67543 67.7351 9.14915 67.7078 9.70455H65.7476C65.7803 8.82789 66.0444 8.06013 66.5399 7.40128C67.0354 6.73698 67.6833 6.2197 68.4837 5.84943C69.2896 5.47917 70.1745 5.29403 71.1382 5.29403C72.1728 5.29403 73.0603 5.50367 73.8009 5.92294C74.5414 6.33677 75.1104 6.884 75.5079 7.56463C75.9054 8.24527 76.1041 8.98035 76.1041 9.76989C76.1041 10.7119 75.8564 11.515 75.3609 12.1793C74.8708 12.8436 74.2038 13.3037 73.3598 13.5597V13.6903C74.4162 13.8646 75.2411 14.3138 75.8346 15.038C76.4281 15.7567 76.7249 16.647 76.7249 17.7088C76.7249 18.6181 76.4771 19.4349 75.9816 20.1591C75.4916 20.8778 74.8218 21.4441 73.9724 21.858C73.123 22.2718 72.1565 22.4787 71.0729 22.4787Z" stroke-width="2.5" stroke-linecap="round" stroke="#073C56"/> </svg></span>
+    </a>
+    <a class="a navbtn" data-in href="#/proyectos/neurolearning" aria-label="Proyecto anterior: Neurolearning" style="left:1189px;top:935px;width:50px;height:50px;--in:in-pop;--d:1000">
+      <span class="a" style="left:0px;top:0px;width:50px;height:50px"><img src="assets/kronos/vector-291-466.svg" alt=""></span>
+      <span class="a navbtn-a" style="left:11.14px;top:13.75px;width:28px;height:23px"><img src="assets/kronos/vector-291-467.svg" alt=""></span>
+    </a>
+    <a class="a caracol" data-in href="#/menu" aria-label="Abrir menú" style="left:1226.15px;top:16.15px;width:72px;height:62px;--in:in-pop;--d:300">
+      <span class="w rot" style="inset:0">
+      <span class="a" style="left:0px;top:0px;width:72px;height:62px"><img src="assets/kronos/vector-291-440.svg" alt=""></span>
+      <span class="a" style="left:19.01px;top:0.52px;width:42px;height:24px"><img src="assets/kronos/vector-291-441.svg" alt=""></span>
+      </span>
+    </a>
+    <a class="t logo" data-in href="#/" aria-label="Inicio" style="left:76px;top:15px;font:400 53px/normal 'Iosevka Charon Mono',monospace;color:#073f54;--in:in-fade;--d:0"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1330.5px;top:33.5px;width:57px;height:28px">
+      <span class="a" style="left:0px;top:0px;width:57px;height:28px"><img src="assets/kronos/vector-291-443.svg" alt=""></span>
+      <span class="a knob" style="left:33.5px;top:5px;width:18px;height:18px"><img src="assets/kronos/vector-291-444.svg" alt=""></span>
+    </button>
+    
+  </div>
+</section>
+
+
+<!-- ============ Speak Up · May (Figma 291:342) ============ -->
+<section class="screen m-proj m-speak" data-route="/proyectos/speak-up" data-title="Speak Up · May" data-back="/proyectos" data-prev="/proyectos/kronos">
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/speak/vector-291-343.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:0px;width:765px;height:242px;--in:in-drop;--d:0;--dur:1.4s;--depth:-10"><img src="assets/speak/vector-291-344.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:873.46px;width:1440px;height:151px;--in:in-rise;--d:100;--dur:1.5s;--depth:8"><img src="assets/speak/vector-291-345.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:931.04px;width:1440px;height:93px;--in:in-rise;--d:150;--dur:1.5s;--depth:14"><img src="assets/speak/vector-291-346.svg" alt=""></div>
+    <p class="t susub" data-in style="left:88px;top:440px;font:400 30px/normal 'Kodchasan',sans-serif;color:#35677a;--in:in-up;--d:500">Comunicación aumentativa</p>
+    <p class="t susub" data-in style="left:88px;top:479px;width:447px;font:400 30px/normal 'Kodchasan',sans-serif;color:#35677a;white-space:pre-wrap;--in:in-up;--d:560">y alternativa con pictogramas y voz.</p>
+    <p class="t dato" data-in style="left:88px;top:602px;font:700 23px/normal 'Inter',sans-serif;color:#35677a;--in:in-up;--d:800">TIPO</p>
+    <p class="t dato" data-in style="left:250px;top:602px;font:400 23px/normal 'Inter',sans-serif;color:#35677a;--in:in-up;--d:860">Accesibilidad y comunicación</p>
+    <p class="t dato" data-in style="left:88px;top:665px;font:700 23px/normal 'Inter',sans-serif;color:#35677a;--in:in-up;--d:920">EQUIPO</p>
+    <p class="t dato" data-in style="left:250px;top:651px;font:400 23px/normal 'Inter',sans-serif;color:#35677a;white-space:pre;--in:in-up;--d:980">Julieta Weber, Maximiliano
+Nudelman y Maia Kisinovsky.</p>
+    <p class="t dato" data-in style="left:88px;top:728px;font:700 23px/normal 'Inter',sans-serif;color:#35677a;--in:in-up;--d:1040">PROYECTO</p>
+    <p class="t dato" data-in style="left:250px;top:728px;font:400 23px/normal 'Inter',sans-serif;color:#35677a;--in:in-up;--d:1100">Speak UP</p>
+    <div class="a phone" data-in data-zoom="assets/speak/speak-registro-zoom-291-365.webp" data-tilt="7" aria-label="Speak Up — crear cuenta" style="left:602.5px;top:143.5px;width:363px;height:725px;--in:in-up;--d:300">
+      <div class="a" style="left:0px;top:0px;width:363px;height:725px"><img src="assets/speak/vector-291-364.svg" alt=""></div>
+      <div class="a" style="left:25.5px;top:19.5px;width:312px;height:686px"><img class="photo" src="assets/speak/speak-registro-291-365.webp" alt="Speak Up — crear cuenta" width="312" height="686" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="a phone" data-in data-zoom="assets/speak/speak-tablero-zoom-291-367.webp" data-tilt="7" aria-label="Speak Up — tablero de pictogramas" style="left:987.5px;top:143.5px;width:363px;height:725px;--in:in-up;--d:450">
+      <div class="a" style="left:0px;top:0px;width:363px;height:725px"><img src="assets/speak/vector-291-366.svg" alt=""></div>
+      <div class="a" style="left:24.5px;top:19.5px;width:314px;height:686px"><img class="photo" src="assets/speak/speak-tablero-291-367.webp" alt="Speak Up — tablero de pictogramas" width="314" height="686" loading="lazy" decoding="async"></div>
+    </div>
+    <p class="t sutitle" data-in style="left:90px;top:330px;font:700 70.76px/normal 'Nunito',sans-serif;color:#356071;--in:in-up;--d:300">Speak Up</p>
+    <div class="a sulogo" data-in data-hover style="left:187px;top:198px;width:123px;height:138px;--in:in-pop;--d:150"><svg aria-hidden="true" focusable="false" width="123" height="138" viewBox="0 0 123 138" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M122.8 12.2589C122.8 5.48849 117.312 0 110.541 0H12.2589C5.48849 0 0 5.4885 0 12.2589V98.688C0 105.458 5.48848 110.947 12.2589 110.947H67.5568H71.8896H102.537L110.491 110.979C117.281 111.007 122.8 105.511 122.8 98.7207V12.2589Z" fill="#356071"/> <path d="M71.8896 110.947L67.4056 127.056C66.3867 130.716 70.5282 133.629 73.6283 131.432L102.537 110.947H71.8896Z" fill="#356071"/> <path d="M11.5586 83.2973C11.5586 79.4634 14.6665 76.3555 18.5004 76.3555H51.9011C55.7349 76.3555 58.8429 79.4634 58.8429 83.2973V94.2817C58.8429 98.1155 55.7349 101.223 51.9011 101.223H18.5004C14.6665 101.223 11.5586 98.1155 11.5586 94.2817V83.2973Z" fill="#F1B0AA"/> <path d="M37 50.9418C37 47.1079 40.1079 44 43.9418 44H77.3425C81.1763 44 84.2843 47.1079 84.2843 50.9418V61.9262C84.2843 65.7601 81.1763 68.868 77.3425 68.868H43.9418C40.1079 68.868 37 65.7601 37 61.9262V50.9418Z" fill="#87B5C4"/> <path d="M65 16.9418C65 13.1079 68.1079 10 71.9418 10H105.342C109.176 10 112.284 13.1079 112.284 16.9418V27.9262C112.284 31.7601 109.176 34.868 105.342 34.868H71.9418C68.1079 34.868 65 31.7601 65 27.9262V16.9418Z" fill="#F1E4AE"/> </svg></div>
+    <a class="a caracol" data-in href="#/menu" aria-label="Abrir menú" style="left:1215.15px;top:27.15px;width:72px;height:62px;--in:in-pop;--d:300">
+      <span class="w rot" style="inset:0">
+      <span class="a" style="left:0px;top:0px;width:72px;height:62px"><img src="assets/speak/vector-291-446.svg" alt=""></span>
+      <span class="a" style="left:19.01px;top:0.52px;width:42px;height:24px"><img src="assets/speak/vector-291-447.svg" alt=""></span>
+      </span>
+    </a>
+    <a class="t logo" data-in href="#/" aria-label="Inicio" style="left:65px;top:26px;font:400 53px/normal 'Iosevka Charon Mono',monospace;color:#073f54;--in:in-fade;--d:0"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1319.5px;top:44.5px;width:57px;height:28px">
+      <span class="a" style="left:0px;top:0px;width:57px;height:28px"><img src="assets/speak/vector-291-449.svg" alt=""></span>
+      <span class="a knob" style="left:33.5px;top:5px;width:18px;height:18px"><img src="assets/speak/vector-291-450.svg" alt=""></span>
+    </button>
+    <a class="a navbtn" data-in href="#/proyectos/kronos" aria-label="Proyecto anterior: Kronos" style="left:1175px;top:923px;width:50px;height:50px;--in:in-pop;--d:1000">
+      <span class="a" style="left:0px;top:0px;width:50px;height:50px"><img src="assets/speak/vector-291-469.svg" alt=""></span>
+      <span class="a navbtn-a" style="left:11.14px;top:13.75px;width:28px;height:23px"><img src="assets/speak/vector-291-470.svg" alt=""></span>
+    </a>
+    <p class="t pager" data-in style="left:1235px;top:934px;font:400 23px/normal 'Inter',sans-serif;color:#073c56;--in:in-fade;--d:1000">03 / 03</p>
+    
+  </div>
+</section>
+
+
+<!-- ============ Contacto · May (Figma 291:403) ============ -->
+<section class="screen m-contacto" data-route="/contacto" data-title="Contacto · May" >
+  <div class="stage">
+    <div class="a" style="left:0px;top:0px;width:1440px;height:1024px"><img src="assets/contacto/vector-291-404.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:0px;width:765px;height:242px;--in:in-drop;--d:0;--dur:1.4s;--depth:-10"><img src="assets/contacto/vector-291-405.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:873.46px;width:1440px;height:151px;--in:in-rise;--d:100;--dur:1.5s;--depth:8"><img src="assets/contacto/vector-291-406.svg" alt=""></div>
+    <div class="a par" data-in style="left:0px;top:931.04px;width:1440px;height:93px;--in:in-rise;--d:150;--dur:1.5s;--depth:14"><img src="assets/contacto/vector-291-407.svg" alt=""></div>
+    <div class="a par breathe" data-in style="left:414px;top:224px;width:892px;height:622px;--in:in-fade;--d:200;--dur:2.2s;--depth:34;--bd:7s"><img src="assets/contacto/group-291-414.svg" alt=""></div>
+    <p class="t hablemos" data-split-in data-split-hover style="left:135px;top:251px;font:700 104px/normal 'Bodoni Moda',serif;color:#14536b">Hablemos</p>
+    <p class="t creamos" data-in style="left:140px;top:380px;font:italic 400 43px/normal 'Kodchasan',sans-serif;color:#14536b;--in:in-up;--d:600">¿Creamos algo juntas?</p>
+    <div class="a" data-in style="left:140px;top:489px;width:1160px;height:2px;--in:in-wipe;--d:750"><img src="assets/contacto/vector-291-420.svg" alt=""></div>
+    <p class="t clabel" data-in style="left:140px;top:537px;font:700 29px/normal 'Inter',sans-serif;color:#14536b;--in:in-up;--d:850">MAIL</p>
+    <a class="t clink" data-in data-link="email" style="left:335px;top:539px;font:400 27px/normal 'Inter',sans-serif;color:#14536b;--in:in-up;--d:900"><span class="ar">↗</span> <span class="lt">Mi correo acá</span></a>
+    <p class="t clabel" data-in style="left:850px;top:537px;font:700 29px/normal 'Inter',sans-serif;color:#14536b;--in:in-up;--d:900">REDES</p>
+    <a class="t clink" data-in data-link="instagram" style="left:1065px;top:539px;font:400 27px/normal 'Inter',sans-serif;color:#14536b;--in:in-up;--d:950"><span class="ar">↗</span> <span class="lt">Instagram</span></a>
+    <a class="t clink" data-in data-link="linkedin" style="left:1065px;top:591px;font:400 27px/normal 'Inter',sans-serif;color:#14536b;--in:in-up;--d:1000"><span class="ar">↗</span> <span class="lt">LinkedIn</span></a>
+    <div class="a" style="left:152.03px;top:257.3px;width:1225px;height:627px"><svg class="draw" data-comet="#8b67c8" data-comet-r="5" data-comet-dur="15" style="--d:300;--draw:3s" aria-hidden="true" focusable="false" width="1225" height="627" viewBox="0 0 1225 627" fill="none" xmlns="http://www.w3.org/2000/svg"> <path opacity="0.65" d="M47.9681 442.698C-202.032 722.698 600.968 656.198 1020.97 416.198C1440.97 176.198 1105.47 10.6982 945.468 0.698242" stroke-width="1.4" stroke="#3C8AA7"/> </svg></div>
+    <p class="t star-t" style="left:1050px;top:225px;font:400 44px/normal 'Inter',sans-serif;color:#14536b">✦</p>
+    <a class="a caracol" data-in href="#/menu" aria-label="Abrir menú" style="left:1225.15px;top:54.15px;width:72px;height:62px;--in:in-pop;--d:300">
+      <span class="w rot" style="inset:0">
+      <span class="a" style="left:0px;top:0px;width:72px;height:62px"><img src="assets/contacto/vector-291-482.svg" alt=""></span>
+      <span class="a" style="left:19.01px;top:0.52px;width:42px;height:24px"><img src="assets/contacto/vector-291-483.svg" alt=""></span>
+      </span>
+    </a>
+    <a class="t logo" data-in href="#/" aria-label="Inicio" style="left:75px;top:53px;font:400 53px/normal 'Iosevka Charon Mono',monospace;color:#073f54;--in:in-fade;--d:0"><span>M</span><span class="sl">/</span></a>
+    <button class="a toggle" type="button" data-theme-toggle aria-label="Modo oscuro" style="left:1329.5px;top:71.5px;width:57px;height:28px">
+      <span class="a" style="left:0px;top:0px;width:57px;height:28px"><img src="assets/contacto/vector-291-485.svg" alt=""></span>
+      <span class="a knob" style="left:33.5px;top:5px;width:18px;height:18px"><img src="assets/contacto/vector-291-486.svg" alt=""></span>
+    </button>
+    
+  </div>
+</section>
+
+</main>
+<p class="rotate-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Girá el celular para verlo en grande</p>
+<a class="home-link" href="../" aria-label="Volver a elegir portfolio"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span>Portfolios</span></a>
+<script>
+/* ✏️ Links reales de contacto: reemplazá estos valores */
+const LINKS = {
+  email: 'mailto:tu-mail@ejemplo.com',
+  instagram: 'https://www.instagram.com/',
+  linkedin: 'https://www.linkedin.com/'
+};
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (!url) return;
+  a.href = url;
+  if (url.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+</script>
+<script src="../shared/engine.js"></script>
+</body>
+</html>

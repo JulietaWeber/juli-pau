@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="727.903" height="254.274" viewBox="0 0 727.903 254.274" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ornamento-titulo">
+<path id="Vector" d="M83.7504 64.0128C6.08419 98.9063 -33.0371 216.739 39.0011 246.005C129.049 280.898 266.372 182.971 390.187 100.803C494.868 33.2671 624.311 -35.3943 692.973 23.1368C750.378 71.5374 732.791 142.496 656.25 174.013" stroke-width="2.02607" stroke="url(#paint0_linear_0_18)"/>
+<path id="Vector_2" opacity="0.35" d="M426.92 55.1103C488.912 21.9007 571.936 -4.66694 632.82 4.18894" stroke-width="1.99257" stroke="url(#paint1_linear_0_18)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_18" x1="0.750361" y1="1.01278" x2="710.75" y2="1.01278" gradientUnits="userSpaceOnUse">
+<stop stop-color="#14D2C8"/>
+<stop offset="0.55" stop-color="#6AA7F5"/>
+<stop offset="1" stop-color="#B48CFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_18" x1="426.92" y1="2.46747" x2="632.82" y2="2.46747" gradientUnits="userSpaceOnUse">
+<stop stop-color="#14D2C8"/>
+<stop offset="0.55" stop-color="#6AA7F5"/>
+<stop offset="1" stop-color="#B48CFF"/>
+</linearGradient>
+</defs>
+</svg>
